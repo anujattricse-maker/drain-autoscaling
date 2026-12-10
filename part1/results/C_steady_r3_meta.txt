@@ -1,0 +1,1 @@
+variant=C pattern=steady rep=3 start_epoch=1791809675 end_epoch=1791810315

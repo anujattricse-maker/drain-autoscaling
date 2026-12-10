@@ -1,0 +1,3 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,/predict,"ConnectionRefusedError(10061, '[WinError 10061] No connection could be made because the target machine actively refused it.')",26,2026-10-09T04:56:19Z,2026-10-09T04:58:29Z
+POST,/predict,"ConnectTimeoutError(<HTTPConnection(host='4.187.247.18', port=80) at 0x277805ebce0>, 'Connection to 4.187.247.18 timed out. (connect timeout=None)')",1,2026-10-09T04:58:16Z,2026-10-09T04:58:16Z

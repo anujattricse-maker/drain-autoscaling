@@ -1,0 +1,13 @@
+NAMESPACE       LAST SEEN   TYPE      REASON                 OBJECT                                   MESSAGE
+kube-system     46m         Normal    LeaderElection         lease/kube-scheduler                     kube-scheduler-v2-58f46bcf86-jz574_ab0b3641-e3b0-456e-a8f4-d3aa5db88d0f became leader
+kube-system     46m         Normal    LeaderElection         lease/kube-controller-manager            kube-controller-manager-v2-6884c847b4-d8m5l_24a78d51-b530-47fc-8bef-959a2773448c became leader
+default         46m         Normal    RegisteredNode         node/aks-nodepool1-24989855-vmss000000   Node aks-nodepool1-24989855-vmss000000 event: Registered Node aks-nodepool1-24989855-vmss000000 in Controller
+default         46m         Normal    RegisteredNode         node/aks-nodepool1-24989855-vmss000001   Node aks-nodepool1-24989855-vmss000001 event: Registered Node aks-nodepool1-24989855-vmss000001 in Controller
+default         46m         Normal    RegisteredNode         node/aks-nodepool1-24989855-vmss000002   Node aks-nodepool1-24989855-vmss000002 event: Registered Node aks-nodepool1-24989855-vmss000002 in Controller
+kube-system     46m         Normal    LeaderElection         lease/cloud-controller-manager           cloud-controller-manager-6bb6d4fbc-d4t5t_f56db1e1-ca13-4cf0-aad1-a460b615e708 became leader
+drain-variant   46m         Normal    EnsuringLoadBalancer   service/drain-lb                         Ensuring load balancer
+drain-variant   46m         Normal    EnsuredLoadBalancer    service/drain-lb                         Ensured load balancer
+hpa-variant     46m         Normal    EnsuringLoadBalancer   service/clip-service                     Ensuring load balancer
+hpa-variant     46m         Normal    EnsuredLoadBalancer    service/clip-service                     Ensured load balancer
+default         43m         Warning   IMDSUnreachable        node/aks-nodepool1-24989855-vmss000000   IMDS unreachable: connection timed out after 10 seconds.
+kube-system     40m         Warning   Unhealthy              pod/azure-cns-rv54d                      Readiness probe failed: Get "http://10.224.0.5:10092/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)

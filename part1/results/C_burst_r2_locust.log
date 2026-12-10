@@ -1,0 +1,189 @@
+locust : [2026-10-12 16:08:28,572] DESKTOP-ST85JKO/INFO/locust.main: Starting Locust 2.46.7
+At C:\Users\PC\cloud-project\run.ps1:89 char:1
++ locust -f locustfile_paper.py --host $target --headless --users 1 --s ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([2026-10-12 16:...g Locust 2.46.7:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[2026-10-12 16:08:28,573] DESKTOP-ST85JKO/INFO/locust.main: Run time limit set to 640 seconds
+[2026-10-12 16:08:28,574] DESKTOP-ST85JKO/INFO/locust.runners: Ramping to 1 users at a rate of 1.00 per second
+[2026-10-12 16:08:28,574] DESKTOP-ST85JKO/INFO/locust.runners: All users spawned: {"OpenLoopUser": 1} (1 total users)
+C:\Users\PC\cloud-project\venv\Lib\site-packages\gevent\hub.py:161: UserWarning: libuv only supports millisecond timer resolution; all times less will be set to 1 ms
+  with loop.timer(seconds, ref=ref) as t:
+[2026-10-12 16:11:56,191] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:11:56,342] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:11:56,342] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:11:56,638] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:11:57,632] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:00,044] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:00,146] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:07,956] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:08,045] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:08,520] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:08,520] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:08,520] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:08,522] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:09,607] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:09,607] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:10,522] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:10,690] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:10,826] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:10,827] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:10,827] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:10,827] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:11,721] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:11,772] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:12,694] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:12,694] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:12,695] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:12,711] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:12,712] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:12,712] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:12,713] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:12,713] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:12,758] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:12,758] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:12,938] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:13,809] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:13,809] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:13,810] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:14,041] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:14,175] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:14,176] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:14,287] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:14,302] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:14,478] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:14,483] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:14,484] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:14,577] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:14,791] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:14,792] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:14,792] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:14,793] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:15,871] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:16,184] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:16,216] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:16,365] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:16,460] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:16,975] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:17,149] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:17,150] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:17,159] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:17,244] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:17,352] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:17,352] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:17,353] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:17,353] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:17,403] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:17,579] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:17,649] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:17,652] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:17,750] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:20,097] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:20,177] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:22,979] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:23,064] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:23,152] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:23,180] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:23,210] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:23,332] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:23,358] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:23,429] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:24,209] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:24,226] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:24,226] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:24,309] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:24,394] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:25,162] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:35,285] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:37,045] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:37,126] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:38,930] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:39,098] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:39,131] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:39,132] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:39,172] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:39,202] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:39,264] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:39,349] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:39,414] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:39,599] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:40,915] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:41,134] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:41,136] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:42,642] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:45,086] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:45,113] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:46,074] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:46,075] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:46,128] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:46,591] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:46,613] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:47,204] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:48,237] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:48,340] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:48,342] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:48,436] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:48,520] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:51,248] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:51,300] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:56,557] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:56,683] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:56,710] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:12:56,808] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:13:02,076] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:13:02,489] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:13:16,886] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:13:16,993] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:13:19,462] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:13:19,518] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:13:19,617] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:13:24,976] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:13:26,652] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:13:27,459] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:13:38,950] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:13:41,784] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:13:59,007] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:14:02,625] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:14:02,626] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:14:02,678] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:14:07,076] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:14:14,467] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:14:14,710] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:14:29,229] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:14:29,363] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:14:30,682] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:14:31,783] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:14:31,871] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:14:37,242] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:14:40,512] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 16:19:08,285] DESKTOP-ST85JKO/INFO/locust.main: --run-time limit reached, shutting down
+[2026-10-12 16:19:08,337] DESKTOP-ST85JKO/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /predict                                                                        2223    82(3.69%) |   2579     700   30182    740 |    3.71        0.14
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      2223    82(3.69%) |   2579     700   30182    740 |    3.71        0.14
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /predict                                                                              740    790   1000   1400   2500  18000  30000  30000  30000  30000  30000   2223
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            740    790   1000   1400   2500  18000  30000  30000  30000  30000  30000   2223
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+4                  POST /predict: HTTPError('502 Server Error: Bad Gateway for url: /predict')                         
+74                 POST /predict: ReadTimeout(ReadTimeoutError("HTTPSConnectionPool(host='clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io', port=443): Read timed out. (read timeout=30)"))
+1                  POST /predict: ConnectTimeoutError(<HTTPSConnection(host='clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io', port=443) at 0x1b9c3b8f110>, 'Connection to clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io timed out. 
+(connect timeout=30)')
+1                  POST /predict: ConnectTimeoutError(<HTTPSConnection(host='clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io', port=443) at 0x1b9c3b8cf50>, 'Connection to clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io timed out. 
+(connect timeout=30)')
+1                  POST /predict: ConnectTimeoutError(<HTTPSConnection(host='clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io', port=443) at 0x1b9c3de96d0>, 'Connection to clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io timed out. 
+(connect timeout=30)')
+1                  POST /predict: ConnectTimeoutError(<HTTPSConnection(host='clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io', port=443) at 0x1b9c3b8f610>, 'Connection to clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io timed out. 
+(connect timeout=30)')
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+

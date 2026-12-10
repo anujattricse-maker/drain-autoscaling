@@ -1,0 +1,29 @@
+﻿cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper below."
+title: "DRAIN: code and data for autoscaling bursty multimodal inference on Azure"
+type: software
+license: MIT
+repository-code: "https://github.com/YOUR-USERNAME/drain-autoscaling"
+authors:
+  - family-names: Attri
+    given-names: Anuj
+    affiliation: "Indian Institute of Technology Delhi"
+  - family-names: Mukherjea
+    given-names: Sougata
+keywords:
+  - cloud computing
+  - autoscaling
+  - Kubernetes
+  - serverless computing
+  - model serving
+  - admission control
+preferred-citation:
+  type: conference-paper
+  title: "Cost, Latency, and SLA Trade-Offs in Autoscaling Bursty Multimodal Inference on Azure: Measurements and a Backlog-Draining Controller"
+  authors:
+    - family-names: Attri
+      given-names: Anuj
+    - family-names: Mukherjea
+      given-names: Sougata
+  collection-title: "Proceedings of the 17th International Conference on Cloud Computing and Services Science (CLOSER)"
+  year: 2027

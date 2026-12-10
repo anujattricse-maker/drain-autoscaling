@@ -1,0 +1,4 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,/predict,"ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)",2,2026-10-12T06:33:54Z,2026-10-12T06:34:24Z
+POST,/predict,"ReadTimeout(ReadTimeoutError(""HTTPConnectionPool(host='4.187.247.18', port=80): Read timed out. (read timeout=30)""))",1342,2026-10-12T06:33:03Z,2026-10-12T06:36:26Z
+POST,/predict,RemoteDisconnected('Remote end closed connection without response'),2,2026-10-12T06:31:39Z,2026-10-12T06:36:25Z

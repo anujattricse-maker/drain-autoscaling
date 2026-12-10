@@ -1,0 +1,33 @@
+Load,DRAIN vs,Metric,Median diff [95\% CI],Better / worse seeds
+burst,HPA,Goodput (pp),"37.6 [33.6, 40.6]",30 / 0
+burst,HPA,Replica-s,"-562.8 [-592.1, -537.5]",30 / 0
+burst,KEDA-rate,Goodput (pp),"36.6 [34.8, 38.0]",30 / 0
+burst,KEDA-rate,Replica-s,"-240.5 [-258.6, -206.9]",29 / 1
+burst,ACA-conc,Goodput (pp),"-4.9 [-5.1, -4.6]",3 / 27
+burst,ACA-conc,Replica-s,"-837.7 [-862.2, -790.3]",30 / 0
+burst,KPA-like,Goodput (pp),"-1.2 [-1.5, -0.5]",0 / 29
+burst,KPA-like,Replica-s,"-139.1 [-161.7, -116.3]",28 / 2
+spike,HPA,Goodput (pp),"-0.9 [-1.9, -0.6]",0 / 22
+spike,HPA,Replica-s,"-793.6 [-803.0, -775.2]",30 / 0
+spike,KEDA-rate,Goodput (pp),"-6.1 [-7.2, -5.3]",0 / 30
+spike,KEDA-rate,Replica-s,"-919.9 [-935.1, -908.4]",30 / 0
+spike,ACA-conc,Goodput (pp),"-7.9 [-9.2, -7.1]",0 / 30
+spike,ACA-conc,Replica-s,"-1109.3 [-1133.0, -1093.1]",30 / 0
+spike,KPA-like,Goodput (pp),"0.0 [0.0, 0.0]",0 / 7
+spike,KPA-like,Replica-s,"-277.8 [-305.1, -242.1]",30 / 0
+mmpp,HPA,Goodput (pp),"5.6 [-3.8, 13.5]",19 / 11
+mmpp,HPA,Replica-s,"-335.0 [-561.1, -195.6]",28 / 2
+mmpp,KEDA-rate,Goodput (pp),"11.5 [3.4, 16.3]",24 / 6
+mmpp,KEDA-rate,Replica-s,"376.5 [217.9, 525.3]",4 / 26
+mmpp,ACA-conc,Goodput (pp),"-7.6 [-11.1, -5.9]",5 / 25
+mmpp,ACA-conc,Replica-s,"-669.5 [-819.5, -536.7]",30 / 0
+mmpp,KPA-like,Goodput (pp),"-6.8 [-10.1, -3.5]",3 / 27
+mmpp,KPA-like,Replica-s,"-324.3 [-382.3, -232.4]",29 / 1
+steady,HPA,Goodput (pp),"0.0 [0.0, 0.0]",6 / 0
+steady,HPA,Replica-s,"-797.7 [-839.3, -742.4]",30 / 0
+steady,KEDA-rate,Goodput (pp),"0.0 [0.0, 0.0]",7 / 0
+steady,KEDA-rate,Replica-s,"192.9 [189.2, 204.5]",0 / 30
+steady,ACA-conc,Goodput (pp),"0.0 [0.0, 0.0]",1 / 0
+steady,ACA-conc,Replica-s,"-498.2 [-658.2, -446.4]",30 / 0
+steady,KPA-like,Goodput (pp),"0.0 [0.0, 0.0]",3 / 0
+steady,KPA-like,Replica-s,"-588.3 [-721.7, -482.0]",30 / 0

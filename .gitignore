@@ -1,0 +1,28 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Inputs that are downloaded or rebuilt, not stored in the repository (see README, "Inputs")
+coco128/
+coco128.zip
+*.onnx
+
+# Local archives
+*.zip
+*.tgz
+bundle_out/
+
+# LaTeX build files (the paper is added to paper/ after the review)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.synctex.gz
+
+# Operating system files
+Thumbs.db
+.DS_Store
+desktop.ini

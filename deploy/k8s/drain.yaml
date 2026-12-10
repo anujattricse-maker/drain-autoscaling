@@ -1,0 +1,72 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: drain-variant
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: clip-service
+  namespace: drain-variant
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: clip-service}
+  template:
+    metadata:
+      labels: {app: clip-service}
+    spec:
+      containers:
+        - name: clip-service
+          image: anujattri/clip-inference-service:v1
+          ports: [{containerPort: 8000}]
+          resources:
+            requests: {cpu: 250m, memory: 512Mi}
+            limits: {cpu: 500m, memory: 1Gi}
+          readinessProbe:
+            tcpSocket: {port: 8000}
+            periodSeconds: 2
+            failureThreshold: 3
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: clip-service
+  namespace: drain-variant
+spec:
+  type: ClusterIP
+  selector: {app: clip-service}
+  ports: [{port: 8000, targetPort: 8000}]
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: drain
+  namespace: drain-variant
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: drain
+  namespace: drain-variant
+rules:
+  - apiGroups: ["discovery.k8s.io"]
+    resources: ["endpointslices"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "deployments/scale"]
+    verbs: ["get", "patch", "update"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: drain
+  namespace: drain-variant
+subjects:
+  - kind: ServiceAccount
+    name: drain
+    namespace: drain-variant
+roleRef:
+  kind: Role
+  name: drain
+  apiGroup: rbac.authorization.k8s.io

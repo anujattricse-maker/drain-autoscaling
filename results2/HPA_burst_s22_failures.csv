@@ -1,0 +1,2 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,/predict,"ReadTimeout(ReadTimeoutError(""HTTPConnectionPool(host='4.247.239.198', port=80): Read timed out. (read timeout=30)""))",817,2026-10-15T06:19:34Z,2026-10-15T06:22:03Z

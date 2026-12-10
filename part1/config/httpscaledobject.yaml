@@ -1,0 +1,19 @@
+apiVersion: http.keda.sh/v1alpha1
+kind: HTTPScaledObject
+metadata:
+  name: clip-service-http
+  namespace: keda-variant
+spec:
+  hosts:
+    - clip-service.keda-variant.svc.cluster.local
+  scaleTargetRef:
+    name: clip-service
+    service: clip-service
+    port: 80
+  replicas:
+    min: 0
+    max: 5
+  scalingMetric:
+    requestRate:
+      targetValue: 3
+      window: 1m

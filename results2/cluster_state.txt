@@ -1,0 +1,20 @@
+NAMESPACE       NAME                                            READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS                          IMAGES                                                                                                                                 SELECTOR
+drain-variant   deployment.apps/clip-service                    1/1     1            1           3h4m   clip-service                        anujattri/clip-inference-service:v1                                                                                                    app=clip-service
+drain-variant   deployment.apps/drain-dispatcher                1/1     1            1           3h4m   drain                               python:3.11-slim                                                                                                                       app=drain-dispatcher
+hpa-variant     deployment.apps/clip-service                    1/1     1            1           3h4m   clip-service                        anujattri/clip-inference-service:v1                                                                                                    app=clip-service
+kube-system     deployment.apps/coredns                         2/2     2            2           3h8m   coredns                             mcr.microsoft.com/oss/v2/kubernetes/coredns:v1.14.3-21                                                                                 k8s-app=kube-dns,version=v20
+kube-system     deployment.apps/coredns-autoscaler              1/1     1            1           3h8m   autoscaler                          mcr.microsoft.com/oss/v2/kubernetes/autoscaler/cluster-proportional-autoscaler:v1.9.0-24                                               k8s-app=coredns-autoscaler
+kube-system     deployment.apps/konnectivity-agent              2/2     2            2           3h7m   konnectivity-agent                  mcr.microsoft.com/oss/v2/kubernetes/apiserver-network-proxy/agent:v0.32.1-16                                                           app=konnectivity-agent
+kube-system     deployment.apps/konnectivity-agent-autoscaler   1/1     1            1           3h7m   autoscaler                          mcr.microsoft.com/oss/v2/kubernetes/autoscaler/cluster-proportional-autoscaler:v1.9.0-24                                               app=konnectivity-agent-autoscaler
+kube-system     deployment.apps/metrics-server                  2/2     2            2           3h7m   metrics-server-vpa,metrics-server   mcr.microsoft.com/oss/v2/kubernetes/autoscaler/addon-resizer:v1.8.23-31,mcr.microsoft.com/oss/v2/kubernetes/metrics-server:v0.8.0-25   k8s-app=metrics-server
+
+NAMESPACE       NAME                     TYPE           CLUSTER-IP    EXTERNAL-IP     PORT(S)         AGE    SELECTOR
+default         service/kubernetes       ClusterIP      10.0.0.1      <none>          443/TCP         3h9m   <none>
+drain-variant   service/clip-service     ClusterIP      10.0.60.208   <none>          8000/TCP        3h4m   app=clip-service
+drain-variant   service/drain-lb         LoadBalancer   10.0.140.7    4.247.222.104   80:32205/TCP    3h4m   app=drain-dispatcher
+hpa-variant     service/clip-service     LoadBalancer   10.0.217.97   4.247.239.198   80:30488/TCP    3h4m   app=clip-service
+kube-system     service/kube-dns         ClusterIP      10.0.0.10     <none>          53/UDP,53/TCP   3h8m   k8s-app=kube-dns
+kube-system     service/metrics-server   ClusterIP      10.0.189.74   <none>          443/TCP         3h7m   k8s-app=metrics-server
+
+NAMESPACE     NAME                                                   REFERENCE                 TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+hpa-variant   horizontalpodautoscaler.autoscaling/clip-service-hpa   Deployment/clip-service   cpu: 0%/50%   1         5         1          3h4m

@@ -1,0 +1,1 @@
+variant=DRAIN pattern=burst seed=11 start_epoch=1792044272 end_epoch=1792044912

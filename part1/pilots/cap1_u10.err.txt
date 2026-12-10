@@ -1,0 +1,21 @@
+[2026-10-12 10:36:18,104] DESKTOP-ST85JKO/INFO/locust.main: Starting Locust 2.46.7
+[2026-10-12 10:36:18,106] DESKTOP-ST85JKO/INFO/locust.main: Run time limit set to 60 seconds
+[2026-10-12 10:36:18,107] DESKTOP-ST85JKO/INFO/locust.runners: Ramping to 10 users at a rate of 10.00 per second
+[2026-10-12 10:36:18,108] DESKTOP-ST85JKO/INFO/locust.runners: All users spawned: {"ClipUser": 10} (10 total users)
+[2026-10-12 10:36:32,560] DESKTOP-ST85JKO/INFO/locust.runners: Ramping to 9 users at a rate of 100.00 per second
+[2026-10-12 10:36:32,561] DESKTOP-ST85JKO/INFO/locust.runners: All users spawned: {"ClipUser": 9} (9 total users)
+[2026-10-12 10:37:17,833] DESKTOP-ST85JKO/INFO/locust.main: --run-time limit reached, shutting down
+[2026-10-12 10:37:17,884] DESKTOP-ST85JKO/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /predict                                                                         281     0(0.00%) |    482     134    1920    410 |    4.71        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       281     0(0.00%) |    482     134    1920    410 |    4.71        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /predict                                                                              410    530    590    640    780   1200   1800   1800   1900   1900   1900    281
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            410    530    590    640    780   1200   1800   1800   1900   1900   1900    281
+

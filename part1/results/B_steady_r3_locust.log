@@ -1,0 +1,38 @@
+locust : [2026-10-12 18:47:06,643] DESKTOP-ST85JKO/INFO/locust.main: Starting Locust 2.46.7
+At C:\Users\PC\cloud-project\run.ps1:89 char:1
++ locust -f locustfile_paper.py --host $target --headless --users 1 --s ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([2026-10-12 18:...g Locust 2.46.7:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[2026-10-12 18:47:06,644] DESKTOP-ST85JKO/INFO/locust.main: Run time limit set to 640 seconds
+[2026-10-12 18:47:06,645] DESKTOP-ST85JKO/INFO/locust.runners: Ramping to 1 users at a rate of 1.00 per second
+[2026-10-12 18:47:06,645] DESKTOP-ST85JKO/INFO/locust.runners: All users spawned: {"OpenLoopUser": 1} (1 total users)
+C:\Users\PC\cloud-project\venv\Lib\site-packages\gevent\hub.py:161: UserWarning: libuv only supports millisecond timer resolution; all times less will be set to 1 ms
+  with loop.timer(seconds, ref=ref) as t:
+[2026-10-12 18:47:32,025] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 18:47:32,636] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 18:47:37,141] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 18:47:37,346] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 18:47:37,506] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 18:57:46,364] DESKTOP-ST85JKO/INFO/locust.main: --run-time limit reached, shutting down
+[2026-10-12 18:57:46,415] DESKTOP-ST85JKO/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /predict                                                                        2147     1(0.05%) |    481     205    3172    410 |    3.58        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      2147     1(0.05%) |    481     205    3172    410 |    3.58        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /predict                                                                              410    470    520    560    730    870   1300   1600   2300   3200   3200   2147
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            410    470    520    560    730    870   1300   1600   2300   3200   3200   2147
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+1                  POST /predict: HTTPError('502 Server Error: Bad Gateway for url: /predict')                         
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+

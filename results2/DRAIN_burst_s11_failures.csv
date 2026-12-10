@@ -1,0 +1,2 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,/predict,HTTPError('502 Server Error: Bad Gateway for url: /predict'),1,2026-10-15T06:08:41Z,2026-10-15T06:08:41Z

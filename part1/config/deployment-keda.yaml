@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: clip-service
+  namespace: keda-variant
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: clip-service
+  template:
+    metadata:
+      labels:
+        app: clip-service
+    spec:
+      containers:
+        - name: clip-service
+          image: anujattri/clip-inference-service:v1
+          ports:
+            - containerPort: 8000
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "500m"
+              memory: "1Gi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: clip-service
+  namespace: keda-variant
+spec:
+  type: ClusterIP
+  selector:
+    app: clip-service
+  ports:
+    - port: 80
+      targetPort: 8000

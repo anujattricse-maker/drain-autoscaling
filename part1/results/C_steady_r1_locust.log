@@ -1,0 +1,28 @@
+locust : [2026-10-12 17:38:17,484] DESKTOP-ST85JKO/INFO/locust.main: Starting Locust 2.46.7
+At C:\Users\PC\cloud-project\run.ps1:89 char:1
++ locust -f locustfile_paper.py --host $target --headless --users 1 --s ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([2026-10-12 17:...g Locust 2.46.7:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[2026-10-12 17:38:17,485] DESKTOP-ST85JKO/INFO/locust.main: Run time limit set to 640 seconds
+[2026-10-12 17:38:17,487] DESKTOP-ST85JKO/INFO/locust.runners: Ramping to 1 users at a rate of 1.00 per second
+[2026-10-12 17:38:17,487] DESKTOP-ST85JKO/INFO/locust.runners: All users spawned: {"OpenLoopUser": 1} (1 total users)
+C:\Users\PC\cloud-project\venv\Lib\site-packages\gevent\hub.py:161: UserWarning: libuv only supports millisecond timer resolution; all times less will be set to 1 ms
+  with loop.timer(seconds, ref=ref) as t:
+[2026-10-12 17:45:18,144] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 17:48:57,211] DESKTOP-ST85JKO/INFO/locust.main: --run-time limit reached, shutting down
+[2026-10-12 17:48:57,262] DESKTOP-ST85JKO/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /predict                                                                        2087     0(0.00%) |    941     749   15851    900 |    3.48        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      2087     0(0.00%) |    941     749   15851    900 |    3.48        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /predict                                                                              900    920    940    950    970   1000   1400   1800   7800  16000  16000   2087
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            900    920    940    950    970   1000   1400   1800   7800  16000  16000   2087
+

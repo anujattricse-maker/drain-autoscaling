@@ -1,0 +1,8 @@
+venv/
+clip-onnx/model.onnx
+__pycache__/
+*.pyc
+test_image.png
+test_clip.py
+test_clip_int8.py
+quantize.py

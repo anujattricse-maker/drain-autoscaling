@@ -1,0 +1,11 @@
+spec:
+  template:
+    spec:
+      containers:
+        - name: clip-service
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 2
+            failureThreshold: 3

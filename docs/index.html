@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRAIN: the replicas arrived, the backlog stayed put</title>
+<meta name="description" content="Measurements of three Azure autoscalers under a tenfold burst, and DRAIN, a backlog-draining controller for autoscaled inference. Code and data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F2F4F7;
+    --sheet: #FBFCFD;
+    --ink: #172033;
+    --ink-2: #4F5A6E;
+    --rule: #D5DBE4;
+    --band: #E3E8EF;
+    --hpa: #4C72B0;
+    --drain: #C44E52;
+    --keda: #DD8452;
+    --aca: #55A868;
+    --kpa: #8172B3;
+    --static: #8C8C8C;
+    --sans: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    --serif: "Literata", Georgia, "Times New Roman", serif;
+    --mono: ui-monospace, "Cascadia Code", Consolas, "Liberation Mono", monospace;
+    --measure: 66ch;
+    --wide: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--serif); font-size: 1.075rem; line-height: 1.62;
+  }
+  a { color: var(--ink); text-decoration-color: var(--drain); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  a:hover { color: var(--drain); }
+  :focus-visible { outline: 3px solid var(--hpa); outline-offset: 3px; border-radius: 2px; }
+  .wrap { max-width: var(--wide); margin: 0 auto; padding: 0 28px; }
+  .prose { max-width: var(--measure); }
+
+  /* header */
+  .top { border-bottom: 1px solid var(--rule); }
+  .top .wrap { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding-top: 18px; padding-bottom: 14px; flex-wrap: wrap; }
+  .mark { font-family: var(--sans); font-weight: 800; font-stretch: 70%; font-size: 1.5rem; letter-spacing: .01em; text-decoration: none; }
+  .mark span { font-weight: 500; font-stretch: 100%; font-size: .95rem; color: var(--ink-2); margin-left: 10px; letter-spacing: 0; }
+  nav { display: flex; gap: 22px; font-family: var(--sans); font-size: .98rem; }
+  nav a { text-decoration: none; }
+  nav a:hover { text-decoration: underline; text-decoration-color: var(--drain); }
+
+  /* hero */
+  .hero { padding-top: 44px; padding-bottom: 18px; }
+  .hero-text { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px 48px; align-items: end; margin-bottom: 30px; }
+  h1 {
+    font-family: var(--sans); font-weight: 760; font-stretch: 72%;
+    font-size: clamp(2.5rem, 5.2vw, 4.4rem); line-height: 1.0; letter-spacing: -.01em; margin: 0;
+  }
+  h1 span { display: block; }
+  .lede { font-size: 1.12rem; line-height: 1.55; margin: 0 0 12px; }
+  .lede:last-child { margin-bottom: 4px; }
+
+  /* replay chart */
+  .replay { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 18px 20px 14px; }
+  .replay-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+  .replay-head p { margin: 0; font-family: var(--sans); font-size: .98rem; color: var(--ink-2); max-width: 60ch; }
+  .toggle { display: inline-flex; border: 1px solid var(--ink); border-radius: 999px; padding: 3px; gap: 3px; }
+  .toggle button {
+    font: 600 .98rem/1 var(--sans); font-stretch: 85%; border: 0; border-radius: 999px; padding: 9px 18px;
+    background: transparent; color: var(--ink); cursor: pointer;
+  }
+  .toggle button[aria-pressed="true"][data-policy="HPA"] { background: var(--hpa); color: #fff; }
+  .toggle button[aria-pressed="true"][data-policy="DRAIN"] { background: var(--drain); color: #fff; }
+  .canvas-box { position: relative; width: 100%; height: 360px; }
+  canvas { display: block; width: 100%; height: 100%; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 22px; font-family: var(--sans); font-size: .86rem; color: var(--ink-2); margin: 6px 0 0; padding: 0; list-style: none; }
+  .legend i { display: inline-block; vertical-align: middle; margin-right: 6px; }
+  .sw-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--hpa); }
+  .sw-x { font-style: normal; font-weight: 700; color: var(--ink); }
+  .sw-dash { width: 22px; border-top: 2px dashed var(--ink-2); }
+  .sw-line { width: 22px; border-top: 2.5px solid var(--ink); }
+  .sw-band { width: 18px; height: 12px; background: var(--band); }
+  .readout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 18px 0 4px; border-top: 1px solid var(--rule); padding-top: 14px; }
+  .readout div { font-family: var(--sans); color: var(--ink-2); font-size: .92rem; line-height: 1.3; }
+  .readout b { display: block; font-weight: 700; font-stretch: 75%; font-size: 2.1rem; line-height: 1.05; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .caption { font-family: var(--sans); font-size: .9rem; color: var(--ink-2); margin: 10px 0 0; }
+
+  /* sections */
+  section { padding: 64px 0 8px; }
+  h2 { font-family: var(--sans); font-weight: 720; font-stretch: 78%; font-size: clamp(1.8rem, 3.4vw, 2.5rem); line-height: 1.08; margin: 0 0 18px; max-width: 26ch; }
+  h3 { font-family: var(--sans); font-weight: 700; font-size: 1.12rem; margin: 26px 0 6px; }
+  p { margin: 0 0 16px; }
+  figure { margin: 26px 0 8px; }
+  figure img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--rule); border-radius: 4px; padding: 12px; }
+  figcaption { font-family: var(--sans); font-size: .9rem; color: var(--ink-2); margin-top: 8px; max-width: 90ch; }
+
+  dl.mech { display: grid; grid-template-columns: minmax(170px, 15rem) minmax(0, 1fr); gap: 14px 28px; margin: 22px 0 0; max-width: 980px; }
+  dl.mech dt { font-family: var(--sans); font-weight: 700; font-size: 1.02rem; line-height: 1.35; padding-top: 2px; border-top: 2px solid var(--ink); }
+  dl.mech dd { margin: 0; padding-top: 2px; border-top: 1px solid var(--rule); }
+
+  table { border-collapse: collapse; width: 100%; font-family: var(--sans); font-size: .96rem; font-variant-numeric: tabular-nums; }
+  .table-box { overflow-x: auto; margin: 18px 0 8px; max-width: 900px; }
+  th, td { text-align: left; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-weight: 700; border-bottom: 2px solid var(--ink); }
+  td.num, th.num { text-align: right; }
+  tr.ours td { font-weight: 700; }
+  .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 8px; vertical-align: 0; }
+
+  pre { background: var(--ink); color: #E8ECF3; border-radius: 6px; padding: 16px 18px; overflow-x: auto; font: .9rem/1.55 var(--mono); margin: 12px 0 18px; }
+  code { font-family: var(--mono); font-size: .92em; }
+  p code, li code, td code { background: #E6EAF0; padding: 1px 5px; border-radius: 3px; }
+  li pre code, pre code { background: none; padding: 0; border-radius: 0; color: inherit; font-size: inherit; }
+  table th:first-child, table td:first-child { min-width: 15rem; }
+  ol.steps { padding-left: 1.3em; max-width: 900px; }
+  ol.steps li { margin-bottom: 10px; padding-left: 4px; }
+  .cite-box { position: relative; max-width: 900px; }
+  .copy { position: absolute; top: 10px; right: 10px; font: 600 .86rem/1 var(--sans); border: 1px solid #8D98AC; color: #E8ECF3; background: transparent; padding: 8px 12px; border-radius: 4px; cursor: pointer; }
+  .copy:hover { background: #26324A; }
+
+  footer { margin-top: 72px; border-top: 1px solid var(--rule); padding: 22px 0 40px; font-family: var(--sans); font-size: .92rem; color: var(--ink-2); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+  @media (max-width: 760px) {
+    .wrap { padding: 0 18px; }
+    .hero { padding-top: 30px; }
+    .hero-text { grid-template-columns: 1fr; }
+    .canvas-box { height: 300px; }
+    .readout { grid-template-columns: 1fr; gap: 10px; }
+    .readout b { font-size: 1.8rem; }
+    dl.mech { grid-template-columns: 1fr; gap: 6px; }
+    dl.mech dd { border-top: 0; margin-bottom: 12px; }
+    nav { gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#">DRAIN<span>autoscaling bursty inference</span></a>
+    <nav aria-label="Sections">
+      <a href="#mechanisms">Findings</a>
+      <a href="#drain">Method</a>
+      <a href="#reproduce">Code</a>
+      <a href="#data">Data</a>
+      <a href="#cite">Cite</a>
+      <a data-repo href="https://github.com/YOUR-USERNAME/drain-autoscaling">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="hero-text">
+    <h1><span>The replicas arrived.</span> <span>The backlog stayed put.</span></h1>
+    <div>
+    <p class="lede">We sent a tenfold burst of image requests to a CLIP model on Azure and watched three autoscalers
+    react. New replicas served new requests quickly, while the requests that had queued on the first replica kept
+    waiting until their clients gave up.</p>
+    <p class="lede">DRAIN is one small pod in front of the service. It keeps one shared queue and sizes capacity
+    for the backlog, so new replicas drain old requests first.</p>
+    </div>
+    </div>
+
+    <div class="replay" id="replay">
+      <div class="replay-head">
+        <p>The same 1,932 requests sent to two copies of the service on Azure Kubernetes Service. Choose a policy to
+        replay the run.</p>
+        <div class="toggle" role="group" aria-label="Choose the autoscaling policy">
+          <button type="button" data-policy="HPA" aria-pressed="true">Kubernetes HPA</button>
+          <button type="button" data-policy="DRAIN" aria-pressed="false">DRAIN</button>
+        </div>
+      </div>
+      <div class="canvas-box">
+        <canvas id="chart" role="img" aria-label="Latency of every request during the burst"></canvas>
+      </div>
+      <ul class="legend" aria-hidden="true">
+        <li><i class="sw-dot" id="sw-dot"></i>succeeded</li>
+        <li><i class="sw-x">&times;</i>failed, drawn at the 30 s client timeout</li>
+        <li><i class="sw-line"></i>replicas (right axis)</li>
+        <li><i class="sw-dash"></i>2 s objective</li>
+        <li><i class="sw-band"></i>burst, 10 requests per second</li>
+      </ul>
+      <div class="readout" aria-live="polite">
+        <div><b id="r-fail">936</b>of 1,932 requests failed</div>
+        <div><b id="r-good">33.3%</b>of burst requests answered within 2 s</div>
+        <div><b id="r-react">97 s</b>after the burst began, the replica count first rose</div>
+      </div>
+    </div>
+    <p class="caption">Measured on AKS in Central India, burst workload with seed 11. Both policies ran on identical
+    replica deployments with the same arrival times and images.</p>
+  </div>
+
+  <section id="measured">
+    <div class="wrap">
+      <h2>Three managed autoscalers, one burst</h2>
+      <div class="prose">
+        <p>Each option served the same INT8 CLIP model on CPU. Traffic was open-loop Poisson: 1 request per second
+        for three minutes, 10 per second for three minutes, then 1 per second. We ran every combination three times
+        and logged every request.</p>
+      </div>
+      <div class="table-box">
+        <table>
+          <caption class="sr-only">Medians over three burst runs per option</caption>
+          <thead><tr><th>Option</th><th class="num">Goodput within 2 s in the burst</th><th class="num">First scale-out after onset</th><th class="num">Replica-seconds used after the burst</th></tr></thead>
+          <tbody>
+            <tr><td><span class="swatch" style="background:var(--hpa)"></span>AKS + Horizontal Pod Autoscaler</td><td class="num">51.8%</td><td class="num">43 s</td><td class="num">50%</td></tr>
+            <tr><td><span class="swatch" style="background:var(--keda)"></span>AKS + KEDA HTTP add-on</td><td class="num">51.2%</td><td class="num">25 s</td><td class="num">42%</td></tr>
+            <tr><td><span class="swatch" style="background:var(--aca)"></span>Azure Container Apps</td><td class="num">78.6%</td><td class="num">38 s</td><td class="num">46%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="mechanisms">
+    <div class="wrap">
+      <h2>Why requests failed after capacity arrived</h2>
+      <p class="prose">Request-level traces point to four mechanisms. Each one has been studied alone before. Together
+      they explain most burst-onset failures.</p>
+      <dl class="mech">
+        <dt>One request at a time</dt>
+        <dd>Each replica runs inference synchronously and serves its queue in arrival order. One replica completed
+        5.1 requests per second, exactly in the order they were sent.</dd>
+        <dt>The backlog stays where it queued</dt>
+        <dd>Load balancing works per connection, so about 200 waiting requests stayed on the first replica while new
+        replicas took only new traffic. A pinned queue drains <em>n</em> times slower than a shared one.</dd>
+        <dt>Work for clients who left</dt>
+        <dd>Replicas still computed requests whose clients had timed out. Each HPA burst run spent 23 to 79 s of
+        replica time on such requests.</dd>
+        <dt>Late and saturated signals</dt>
+        <dd>Scale-out began 19 to 62 s after the burst. CPU use is capped at the container limit, so HPA saw at most
+        a fourfold excess and never the queue itself.</dd>
+      </dl>
+      <figure>
+        <img src="assets/fig_p1req.png" alt="Latency of every request in one burst run per option, with failures drawn at 30 seconds and the replica count" loading="lazy">
+        <figcaption>Every request in one burst run per option. Under HPA the median recovers once new replicas are
+        ready, but the tail waits until the first replica drains its own queue.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="drain">
+    <div class="wrap">
+      <h2>How DRAIN works</h2>
+      <p class="prose">DRAIN runs as one pod (50m CPU, 128 MiB) between the load balancer and an unmodified service.
+      It needs no change to the service image.</p>
+      <figure>
+        <img src="assets/fig_arch.svg" alt="DRAIN architecture: admission check, pooled FIFO queue, one worker per replica, expiry check, and a controller that sizes and releases replicas through the Kubernetes API" loading="lazy">
+      </figure>
+      <dl class="mech">
+        <dt>Pooled dispatch</dt>
+        <dd>All admitted requests wait in one FIFO queue. Each ready replica takes one request at a time from the
+        head, so a new replica serves the oldest waiting request at once.</dd>
+        <dt>Admission and expiry</dt>
+        <dd>A request that cannot finish before the client's deadline gets an HTTP 503 at once. A request whose
+        client has left is never started.</dd>
+        <dt>Backlog-drain sizing</dt>
+        <dd>Every 2 s the controller sizes the deployment for the backlog it expects when new replicas become ready,
+        not for CPU use.</dd>
+        <dt>Ski-rental release</dt>
+        <dd>Spare replicas are released after an idle time worth one re-provisioning, 36 to 66 s instead of HPA's
+        300 s. This costs at most twice the best offline choice.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="results">
+    <div class="wrap">
+      <h2>Results, including where DRAIN loses</h2>
+      <div class="prose">
+        <p>A simulator calibrated with the measurements compares DRAIN with five baselines over 30 seeds. On the
+        burst workload DRAIN reached 94.6% goodput with 1,444 replica-seconds. A Knative-like policy reached 1.2
+        points more goodput but used more replica-seconds, so DRAIN is a cheaper point on the same trade-off, not a
+        better one. Under steady traffic KEDA-rate is cheaper.</p>
+      </div>
+      <div class="table-box">
+        <table>
+          <caption class="sr-only">Simulated burst workload, medians over 30 seeds</caption>
+          <thead><tr><th>Policy (simulated burst)</th><th class="num">Goodput within 2 s</th><th class="num">Replica-seconds</th></tr></thead>
+          <tbody>
+            <tr><td><span class="swatch" style="background:var(--hpa)"></span>HPA</td><td class="num">58.4%</td><td class="num">2,004</td></tr>
+            <tr><td><span class="swatch" style="background:var(--keda)"></span>KEDA-rate</td><td class="num">58.1%</td><td class="num">1,691</td></tr>
+            <tr><td><span class="swatch" style="background:var(--aca)"></span>ACA-conc</td><td class="num">100.0%</td><td class="num">2,283</td></tr>
+            <tr><td><span class="swatch" style="background:var(--kpa)"></span>KPA-like (Knative)</td><td class="num">95.7%</td><td class="num">1,580</td></tr>
+            <tr><td><span class="swatch" style="background:var(--static)"></span>Static, 5 replicas</td><td class="num">100.0%</td><td class="num">3,000</td></tr>
+            <tr class="ours"><td><span class="swatch" style="background:var(--drain)"></span>DRAIN</td><td class="num">94.6%</td><td class="num">1,444</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure>
+        <img src="assets/fig_tradeoff.png" alt="Goodput against replica-seconds for six policies on four workloads" loading="lazy">
+        <figcaption>Goodput against replica-seconds on four workloads, medians over 30 seeds with interquartile bars.
+        Up and to the left is better.</figcaption>
+      </figure>
+      <p class="prose">On Azure, over three paired seeds, DRAIN's median burst goodput was 91.0% against 39.8% for
+      HPA, with 370 to 528 fewer replica-seconds. Three seeds support the direction of the difference, not its exact
+      size.</p>
+    </div>
+  </section>
+
+  <section id="reproduce">
+    <div class="wrap">
+      <h2>Run it yourself</h2>
+      <p class="prose">You can try DRAIN on a laptop in about two minutes, without a cloud account. Two fake replicas
+      take 0.196 s per request, like the real service.</p>
+      <ol class="steps">
+        <li>Get the code and install the requirements.
+<pre><code>git clone <span data-repo-text>https://github.com/YOUR-USERNAME/drain-autoscaling</span>.git
+cd drain-autoscaling
+python -m venv .venv
+.venv\Scripts\activate          # on Linux or macOS: source .venv/bin/activate
+pip install -r requirements.txt</code></pre></li>
+        <li>Start two fake replicas, each in its own terminal.
+<pre><code>python loadgen/fake_service.py 8001
+python loadgen/fake_service.py 8002</code></pre></li>
+        <li>Start DRAIN in local mode in a third terminal (PowerShell shown).
+<pre><code>$env:STATIC_BACKENDS="127.0.0.1:8001,127.0.0.1:8002"; $env:SCALE="0"
+python drain/drain.py</code></pre></li>
+        <li>Send eight requests at once and read DRAIN's counters. The two replicas finish them in pairs at about
+        0.2, 0.4, 0.6 and 0.8 s.
+<pre><code>python loadgen/smoke.py http://127.0.0.1:8080 8
+curl http://127.0.0.1:8080/drain/stats</code></pre></li>
+      </ol>
+      <h3>Check every number in the paper</h3>
+<pre><code>python analysis/part1_figures.py          # measurement tables
+python sim/simulator.py all --seeds 30    # simulator, all policies and workloads
+python analysis/make_numbers.py           # numbers quoted in the text
+python analysis/part2_azure.py            # Azure validation
+python analysis/figure_data.py            # data behind the time-series figures</code></pre>
+      <p class="prose">These read only files in the repository. A new Azure session is optional and costs about
+      US$1.30 for 3.5 hours; delete the cluster afterwards with <code>deploy/azure/session_down.ps1</code>.</p>
+    </div>
+  </section>
+
+  <section id="data">
+    <div class="wrap">
+      <h2>The dataset</h2>
+      <p class="prose">56,388 requests from 26 runs on Azure, each logged with its send time, latency, HTTP status and
+      error, plus the replica count every 3 to 5 s. The data is free to reuse under CC BY 4.0.</p>
+      <div class="table-box">
+        <table>
+          <thead><tr><th>Folder</th><th>Content</th></tr></thead>
+          <tbody>
+            <tr><td><code>part1/results/</code></td><td>18 runs of the measurement study: HPA, KEDA and Container Apps, burst and steady, three repetitions</td></tr>
+            <tr><td><code>results2/</code></td><td>8 paired runs of HPA and DRAIN on AKS, with DRAIN's own logs</td></tr>
+            <tr><td><code>sim/out/</code></td><td>2,310 simulated runs: 11 policies, 7 workloads, 30 seeds</td></tr>
+            <tr><td><code>part1/pilots/</code></td><td>Pilot runs that shaped the experiment design</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="prose">Column definitions are in <a data-repo-path="blob/main/DATASET.md" href="https://github.com/YOUR-USERNAME/drain-autoscaling/blob/main/DATASET.md">DATASET.md</a>.</p>
+    </div>
+  </section>
+
+  <section id="cite">
+    <div class="wrap">
+      <h2>Cite this work</h2>
+      <div class="cite-box">
+<pre id="bibtex"><code>@inproceedings{drain2027,
+  title     = {Cost, Latency, and {SLA} Trade-Offs in Autoscaling Bursty Multimodal
+               Inference on {Azure}: Measurements and a Backlog-Draining Controller},
+  author    = {Attri, Anuj and Mukherjea, Sougata},
+  booktitle = {Proceedings of the 17th International Conference on Cloud Computing
+               and Services Science (CLOSER)},
+  year      = {2027}
+}</code></pre>
+        <button class="copy" type="button" id="copy">Copy BibTeX</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Code under the MIT License, data under CC BY 4.0. Source on <a data-repo href="https://github.com/YOUR-USERNAME/drain-autoscaling">GitHub</a>.
+  </div>
+</footer>
+
+<script>
+const RUNS = {"HPA":{"ok":[153.45,0.249,153.61,0.291,156.91,0.252,158.99,0.284,160.52,0.274,161.24,0.25,162.0,0.283,162.31,0.323,163.58,0.283,164.98,0.309,166.36,0.278,167.03,0.258,168.9,0.25,168.91,0.449,169.11,0.442,171.53,0.294,171.6,0.427,171.84,0.389,172.29,0.277,172.54,0.285,172.58,0.444,172.84,0.409,172.8,0.624,174.9,0.28,174.95,0.425,175.55,0.309,176.18,0.248,176.98,0.606,177.82,0.338,178.95,0.239,180.38,0.311,180.51,0.382,181.06,0.28,181.05,0.483,181.12,0.824,181.13,0.81,181.23,0.902,181.39,0.949,181.51,1.226,181.32,1.409,181.72,1.209,181.9,1.227,182.08,1.253,181.94,1.785,182.12,1.611,182.26,1.674,182.29,1.835,182.37,1.948,182.43,2.087,182.5,2.219,182.69,2.228,182.94,2.137,183.05,2.416,182.85,2.612,183.07,2.591,183.06,3.007,183.17,2.902,183.34,2.932,183.34,3.123,183.53,3.136,183.56,3.308,183.61,3.452,183.67,3.589,183.69,3.767,183.72,4.157,183.68,4.202,183.85,4.21,183.99,4.274,184.22,4.276,184.25,4.441,184.41,4.438,184.38,4.685,184.63,4.611,184.68,4.766,184.77,4.862,184.86,4.98,184.95,5.079,185.15,5.098,185.26,5.2,185.32,5.359,185.39,5.438,185.5,5.519,185.54,5.693,185.76,5.732,185.76,5.885,185.82,6.018,185.95,6.092,185.95,6.285,186.02,6.425,186.08,6.555,186.15,6.69,186.29,6.753,186.38,6.846,186.42,7.014,186.48,7.143,186.53,7.294,186.6,7.421,186.65,7.539,186.69,7.682,186.84,7.729,186.93,7.832,187.04,7.922,187.24,7.923,187.29,8.079,187.43,8.122,187.47,8.29,187.49,8.465,187.58,8.569,187.57,8.772,187.66,8.876,187.67,9.07,187.86,9.072,188.06,9.063,188.27,9.056,188.23,9.297,188.57,9.361,188.31,9.612,188.6,9.53,188.62,9.703,188.72,9.81,188.82,9.915,188.84,10.082,188.96,10.367,188.89,10.628,189.01,10.514,189.06,10.621,189.14,10.787,189.22,10.905,189.57,10.899,189.15,11.322,189.58,11.09,189.62,11.245,189.66,11.422,189.75,11.513,189.81,11.645,189.89,11.767,189.87,11.994,189.92,12.133,190.02,12.238,190.09,12.362,190.09,12.559,190.23,12.616,190.33,12.71,190.46,12.97,190.26,13.192,190.5,13.138,190.54,13.49,190.47,13.553,190.59,13.636,190.75,13.676,190.94,13.671,190.97,13.85,190.97,14.057,191.03,14.147,191.0,14.569,191.14,14.422,191.33,14.454,191.33,14.636,191.39,14.768,191.39,14.97,191.52,15.038,191.6,15.156,191.69,15.26,191.99,15.157,192.0,15.335,192.07,15.473,192.05,15.681,192.11,15.812,192.22,15.897,192.23,16.09,192.29,16.182,192.37,16.324,192.52,16.353,192.58,16.493,192.63,16.641,192.93,16.538,192.96,16.907,192.84,17.025,193.05,17.011,193.07,17.19,193.29,17.173,193.36,17.299,193.5,17.351,193.56,17.492,193.6,17.654,193.63,17.827,193.67,17.982,193.78,18.075,193.79,18.268,193.94,18.297,194.05,18.385,194.09,18.544,194.32,18.509,194.35,18.68,194.46,18.768,194.49,18.945,194.55,19.077,194.64,19.19,194.71,19.315,194.8,19.417,194.81,19.565,194.83,19.739,195.03,19.747,195.16,19.813,195.11,20.254,195.3,20.072,195.3,20.269,195.47,20.291,195.58,20.386,196.02,20.149,196.03,20.537,195.71,20.85,196.07,20.694,196.11,20.849,196.16,20.993,196.19,21.16,196.4,21.143,196.65,21.102,196.71,21.231,196.67,21.667,196.71,21.622,196.87,21.66,196.97,21.762,197.0,21.929,197.08,22.042,197.12,22.208,197.16,22.377,197.33,22.337,197.51,22.364,197.6,22.461,197.64,22.633,197.76,22.705,197.87,22.791,197.88,22.986,197.9,23.164,197.94,23.311,197.99,23.468,198.1,23.549,198.22,23.629,199.36,22.687,199.45,22.794,199.73,22.707,199.73,22.905,199.8,23.04,199.87,23.161,199.93,23.298,199.98,23.443,200.06,23.567,200.15,23.679,200.16,23.868,200.26,23.907,200.33,24.039,200.45,24.113,200.82,23.944,200.96,24.011,201.0,24.163,201.01,24.355,201.23,24.33,201.43,24.321,201.44,24.513,201.48,24.674,201.51,24.834,201.59,24.952,201.69,25.055,201.71,25.238,201.73,25.402,201.75,25.586,201.99,25.549,202.28,25.456,202.39,25.754,202.02,26.122,202.7,25.63,202.86,25.671,202.84,26.094,203.02,25.913,203.46,25.665,203.75,25.575,203.56,26.162,203.78,25.939,203.9,26.021,203.9,26.223,204.29,25.988,204.33,26.139,204.36,26.308,204.72,26.15,204.8,26.261,204.87,26.389,204.92,26.537,205.02,26.642,205.07,26.786,205.32,26.741,205.33,26.923,205.65,26.802,205.9,26.76,205.93,26.916,206.09,26.962,205.22,28.041,206.4,27.041,206.62,27.016,206.58,27.462,206.62,27.415,206.69,27.54,206.73,27.701,206.81,27.812,206.9,27.927,206.92,28.104,207.06,28.161,207.22,28.196,207.38,28.249,207.42,28.401,207.67,28.366,207.81,28.406,207.86,28.514,207.88,28.684,207.92,28.854,207.97,28.999,208.15,29.01,208.22,29.144,208.52,29.038,208.63,29.132,208.76,29.193,209.05,29.104,209.06,29.299,209.21,29.337,209.3,29.45,209.36,29.596,209.41,29.736,209.42,29.973,279.71,0.373,280.39,0.255,280.37,0.45,281.54,0.251,281.76,0.404,282.15,0.263,282.2,0.352,282.32,0.297,282.49,0.313,282.49,0.324,282.54,0.459,282.55,0.482,282.75,0.448,282.89,0.416,282.85,0.543,283.02,0.503,282.92,0.663,283.14,0.637,283.19,0.613,283.3,0.724,283.47,0.691,283.08,1.08,283.45,0.839,283.7,0.619,283.95,0.566,283.98,0.529,284.14,0.567,284.12,0.623,284.14,0.761,284.59,0.417,284.2,0.896,284.4,0.883,284.81,0.483,284.41,1.079,285.03,0.54,284.51,1.199,285.15,0.66,284.62,1.264,284.76,1.289,285.31,0.81,285.17,1.08,285.87,0.535,285.19,1.298,285.88,0.789,285.58,1.109,286.0,0.879,286.36,0.687,286.68,0.414,286.66,0.558,286.71,0.722,287.24,0.35,286.98,0.627,287.13,0.682,287.24,0.636,287.37,0.636,287.4,0.755,287.82,0.377,287.9,0.51,288.03,0.371,288.27,0.333,288.32,0.34,288.28,0.516,288.45,0.541,288.68,0.369,288.77,0.412,288.79,0.513,289.02,0.364,289.11,0.409,289.05,0.526,289.34,0.376,289.72,0.284,289.75,0.339,289.84,0.537,290.14,0.517,290.48,0.283,290.56,0.285,290.55,0.409,290.86,0.279,291.09,0.275,290.19,1.27,290.06,1.397,289.99,1.466,291.21,0.259,291.19,0.365,291.24,0.423,290.38,1.313,291.56,0.244,290.81,1.175,291.66,0.341,291.82,0.243,291.98,0.235,291.49,0.833,291.78,0.731,292.2,0.348,292.32,0.255,292.33,0.433,292.44,0.361,292.72,0.249,292.58,0.45,292.68,0.629,293.2,0.265,292.88,0.671,293.71,0.373,293.85,0.278,293.99,0.276,293.89,0.476,294.09,0.364,293.92,0.686,294.23,0.425,294.44,0.364,293.97,0.926,294.64,0.358,294.89,0.273,294.41,0.762,294.87,0.381,294.88,0.53,294.94,0.761,295.45,0.268,295.65,0.272,295.47,0.531,295.89,0.274,294.95,1.305,295.94,0.425,296.04,0.348,295.79,0.723,295.82,0.975,296.65,0.215,296.63,0.353,296.23,0.788,296.92,0.263,296.94,0.296,296.29,1.015,297.07,0.368,296.52,1.043,297.21,0.421,297.41,0.28,297.15,0.66,297.45,0.376,297.53,0.497,297.9,0.317,297.95,0.471,298.16,0.358,298.78,0.338,298.92,0.303,298.92,0.332,299.05,0.458,299.32,0.482,299.58,0.312,299.34,0.726,299.7,0.446,299.98,0.312,299.38,0.931,300.1,0.273,299.98,0.503,299.51,1.092,299.83,0.983,300.57,0.276,300.66,0.304,299.85,1.254,300.93,0.229,300.01,1.34,301.09,0.273,300.81,0.796,301.47,0.277,301.46,0.402,301.5,0.452,301.55,0.554,301.62,0.495,301.98,0.32,302.34,0.272,302.55,0.258,302.84,0.366,302.98,0.28,302.97,0.475,303.17,0.293,303.06,0.648,303.96,0.266,304.1,0.382,304.36,0.273,304.51,0.266,304.56,0.417,304.71,0.31,304.68,0.337,304.61,0.547,304.83,0.379,304.96,0.387,304.97,0.588,305.28,0.347,305.3,0.826,305.31,0.821,306.01,0.264,306.0,0.273,305.55,0.861,306.21,0.25,306.15,0.318,306.39,0.296,305.69,1.007,306.42,0.278,306.42,0.465,305.85,1.067,306.7,0.37,306.49,0.716,306.96,0.469,307.24,0.272,307.37,0.246,307.04,0.67,307.58,0.279,307.59,0.282,307.13,0.864,307.56,0.663,308.02,0.248,308.05,0.264,307.7,0.803,308.28,0.277,307.78,0.944,308.37,0.375,308.5,0.443,307.87,1.136,308.56,0.577,308.37,0.882,309.18,0.274,309.33,0.353,309.47,0.272,309.62,0.311,309.45,0.51,309.75,0.271,310.1,0.245,310.23,0.242,310.44,0.27,310.42,0.298,310.78,0.235,310.91,0.312,310.99,0.274,311.1,0.31,311.2,0.397,311.44,0.221,311.41,0.306,311.41,0.448,311.67,0.248,311.58,0.476,311.74,0.434,311.85,0.319,311.89,0.357,311.9,0.414,311.86,0.492,312.06,0.444,312.38,0.276,312.54,0.266,312.8,0.211,312.79,0.278,312.84,0.37,313.08,0.346,313.42,0.34,313.49,0.27,313.46,0.551,313.59,0.667,314.18,0.282,313.78,0.736,314.24,0.303,314.42,0.244,313.88,0.915,314.54,0.305,314.07,0.951,314.96,0.251,315.06,0.238,314.6,0.703,315.05,0.367,315.21,0.258,314.72,0.84,315.19,0.414,315.44,0.294,315.27,0.535,315.73,0.301,315.91,0.311,315.92,0.304,316.01,0.408,316.21,0.289,316.21,0.368,316.3,0.315,316.79,0.274,316.95,0.313,317.63,0.285,317.9,0.251,318.03,0.277,317.89,0.419,318.49,0.293,318.53,0.372,318.67,0.373,318.69,0.482,318.92,0.279,319.02,0.368,319.32,0.247,319.34,0.307,319.31,0.386,319.46,0.308,319.64,0.277,319.55,0.411,319.44,0.523,319.61,0.505,319.82,0.43,320.16,0.339,320.64,0.269,320.57,0.347,320.84,0.284,321.17,0.278,321.2,0.381,321.48,0.368,321.53,0.379,321.45,0.646,321.88,0.282,321.89,0.297,321.54,0.824,322.01,0.363,322.07,0.528,322.5,0.261,322.56,0.24,322.1,0.796,322.53,0.463,322.86,0.283,322.68,0.506,322.98,0.351,322.96,0.419,323.48,0.325,323.66,0.288,323.69,0.286,323.73,0.412,323.71,0.448,323.81,0.38,323.72,0.638,324.15,0.284,324.09,0.389,324.11,0.44,324.32,0.447,324.58,0.286,324.48,0.521,324.76,0.292,324.69,0.369,324.75,0.496,324.8,0.603,324.68,0.88,324.35,1.207,325.2,0.396,325.79,0.227,325.8,0.249,325.86,0.356,325.9,0.383,326.35,0.316,326.48,0.276,326.46,0.503,326.88,0.372,327.01,0.267,327.19,0.276,327.25,0.286,327.45,0.339,327.64,0.276,327.71,0.295,327.64,0.441,327.73,0.473,327.98,0.285,327.99,0.468,328.15,0.356,328.35,0.303,328.17,0.562,328.64,0.272,328.29,0.707,328.82,0.26,328.76,0.461,329.04,0.224,328.84,0.657,329.04,0.689,329.46,0.325,329.46,0.567,329.77,0.277,329.5,0.751,330.1,0.265,330.17,0.278,329.48,1.027,330.26,0.381,330.15,0.649,330.27,0.533,330.89,0.266,330.98,0.337,330.92,0.437,331.08,0.316,331.33,0.337,331.74,0.358,331.98,0.334,331.95,0.408,332.49,0.315,332.73,0.249,332.87,0.24,332.87,0.313,333.22,0.281,333.36,0.279,333.39,0.321,333.69,0.282,333.73,0.429,334.28,0.278,334.73,0.272,334.99,0.317,335.13,0.271,335.2,0.365,335.25,0.36,335.4,0.402,335.33,0.496,335.5,0.459,335.77,0.316,335.58,0.57,335.89,0.388,335.9,0.376,336.17,0.33,336.67,0.239,336.6,0.344,336.72,0.285,336.65,0.452,336.76,0.436,336.69,0.516,336.83,0.419,336.91,0.489,337.08,0.357,337.4,0.366,337.52,0.493,338.22,0.241,338.26,0.332,338.2,0.461,338.54,0.315,338.82,0.216,338.91,0.319,339.22,0.297,339.41,0.29,339.78,0.265,339.78,0.288,340.02,0.28,340.19,0.318,340.34,0.279,340.58,0.28,340.51,0.361,341.19,0.277,341.53,0.237,341.63,0.264,341.72,0.239,341.81,0.314,342.11,0.381,342.24,0.282,342.49,0.28,342.63,0.365,342.67,0.576,343.17,0.279,343.12,0.384,343.31,0.328,343.17,0.598,343.62,0.283,343.63,0.284,343.46,0.559,343.77,0.338,343.91,0.388,343.95,0.359,344.16,0.306,343.98,0.52,344.27,0.382,344.26,0.425,344.42,0.384,344.66,0.274,343.72,1.296,344.69,0.364,344.67,0.467,344.8,0.444,344.88,0.428,345.51,0.312,345.62,0.478,345.95,0.27,345.67,0.655,346.08,0.278,346.12,0.444,346.0,0.618,346.39,0.276,346.8,0.263,346.79,0.314,346.98,0.274,346.78,0.551,347.01,0.44,347.18,0.279,346.97,0.641,346.97,0.851,347.65,0.246,347.15,0.952,347.85,0.274,347.56,0.759,348.24,0.284,348.12,0.478,348.31,0.408,348.31,0.558,348.48,0.424,348.62,0.478,348.62,0.48,348.87,0.279,348.78,0.589,349.15,0.265,349.23,0.285,349.17,0.443,348.9,0.713,349.65,0.285,349.72,0.405,349.91,0.339,350.3,0.32,350.44,0.237,350.41,0.375,350.44,0.434,351.03,0.339,351.15,0.335,351.22,0.465,351.33,0.545,351.52,0.356,351.67,0.248,351.46,0.516,352.26,0.283,352.18,0.365,352.27,0.311,352.53,0.316,352.97,0.313,353.08,0.417,353.1,0.395,353.35,0.279,353.11,0.549,353.52,0.305,353.28,0.582,353.5,0.384,353.57,0.445,353.37,0.683,353.51,0.65,353.41,0.837,353.64,0.749,353.62,0.776,354.19,0.276,353.71,0.872,353.73,0.95,354.29,0.488,354.61,0.247,353.79,1.168,354.62,0.428,354.11,1.085,354.65,0.593,354.95,0.487,355.08,0.404,355.12,0.369,355.32,0.315,355.2,0.478,355.23,0.549,355.38,0.451,355.42,0.46,355.55,0.499,356.05,0.266,356.0,0.364,356.56,0.314,356.8,0.265,356.54,0.621,357.01,0.298,356.94,0.475,357.09,0.323,357.19,0.504,357.42,0.294,357.59,0.318,357.58,0.386,357.73,0.287,357.79,0.313,357.71,0.503,357.75,0.461,357.9,0.511,357.86,0.635,358.1,0.447,358.35,0.338,358.41,0.339,358.21,0.552,358.64,0.294,358.65,0.363,358.64,0.495,358.85,0.312,358.71,0.59,358.76,0.564,359.05,0.491,359.19,0.388,359.55,0.283,359.47,0.404,359.7,0.279,362.82,0.245,364.1,0.249,366.38,0.329,366.82,0.289,367.03,0.248,368.45,0.248,369.67,0.339,370.42,0.251,372.77,0.342,377.92,0.415,379.32,0.371,379.47,0.493,379.73,0.275,381.01,0.278,381.22,0.292,381.69,0.373,382.55,0.357,383.19,0.31,383.44,0.28,383.98,0.291,384.84,0.311,385.99,0.286,386.09,0.32,388.73,0.279,389.61,0.257,393.51,0.363,398.38,0.283,398.78,0.336,400.33,0.314,401.57,0.287,401.89,0.32,402.63,0.277,403.06,0.337,403.36,0.261,403.84,0.281,404.59,0.317,407.88,0.338,408.94,0.36,412.06,0.303,412.9,0.279,413.06,0.303,413.01,0.374,413.3,0.299,413.39,0.28,413.81,0.254,414.26,0.31,414.84,0.355,415.1,0.244,420.68,0.279,421.17,0.334,421.29,0.331,421.37,0.384,425.49,0.295,426.37,0.273,426.66,0.245,427.07,0.292,427.77,0.24,429.09,0.265,429.6,0.388,433.36,0.318,433.56,0.255,434.27,0.341,434.93,0.278,436.46,0.342,438.51,0.386,413.89,26.159,414.68,25.585,439.97,0.339,416.68,23.783,419.14,21.524,425.74,15.117,428.68,12.376,434.85,6.409,438.17,3.282,444.27,0.305,444.58,0.3,445.18,0.281,445.52,0.339,445.72,0.345,445.74,0.373,446.29,0.218,447.11,0.315,448.17,0.312,448.84,0.301],"fail":[209.45,209.5,209.58,209.67,209.68,209.95,210.0,210.01,210.08,210.2,210.21,210.22,210.34,210.36,210.38,210.47,210.49,210.7,210.85,210.93,211.0,211.09,211.41,211.46,211.5,211.56,211.6,211.82,211.86,211.91,212.07,212.08,212.15,212.24,212.36,212.61,212.68,212.71,212.74,212.74,212.81,212.82,212.83,212.9,212.93,213.09,213.53,213.7,213.79,213.92,213.92,214.02,214.09,214.25,214.43,214.74,214.78,214.81,214.86,214.97,215.17,215.22,215.22,215.23,215.31,215.39,215.54,215.63,215.76,215.77,215.85,215.96,216.03,216.22,216.53,216.55,216.55,216.61,216.64,216.65,217.16,217.24,217.47,217.58,217.72,217.85,217.85,218.04,218.1,218.28,218.29,218.3,218.32,218.34,218.49,218.5,218.58,218.77,218.77,218.83,218.92,218.97,218.99,219.13,219.25,219.26,219.33,219.4,219.4,219.41,219.51,219.55,219.62,219.67,219.92,220.07,220.25,220.61,220.83,220.9,221.04,221.15,221.23,221.25,221.32,221.43,221.59,222.03,222.05,222.21,222.29,222.3,222.37,222.59,222.58,222.78,222.91,222.92,222.96,222.97,223.27,223.51,223.63,223.65,223.89,223.95,223.95,223.99,224.1,224.13,224.22,224.27,224.45,224.86,225.01,225.1,225.39,225.61,225.63,225.74,225.74,225.79,225.89,225.91,226.04,226.04,226.34,226.41,226.44,226.63,226.64,226.78,226.78,226.95,227.0,227.08,227.38,227.46,227.46,227.79,227.8,228.03,228.08,228.17,228.27,228.34,228.48,228.54,228.73,228.83,228.99,229.15,229.62,229.75,229.95,230.32,230.35,230.36,230.46,230.53,230.54,230.79,230.95,230.99,231.17,231.29,231.35,231.43,231.43,231.43,231.44,231.53,231.56,231.61,231.62,231.65,231.7,231.82,231.82,231.91,232.03,232.1,232.3,232.45,232.48,232.68,232.74,232.79,232.84,232.86,233.04,233.13,233.21,233.27,233.34,233.36,233.39,233.43,233.53,233.53,233.64,233.65,233.84,234.09,234.26,234.35,234.5,234.55,234.6,234.85,234.91,234.92,234.98,235.14,235.22,235.32,235.37,235.4,235.61,235.73,235.77,235.85,236.0,236.03,236.04,236.07,236.15,236.17,236.18,236.21,236.23,236.23,236.53,236.72,236.77,236.78,236.81,236.81,236.9,236.96,237.01,237.03,237.38,237.39,237.58,237.86,237.91,237.95,238.15,238.21,238.27,238.31,238.53,238.57,238.62,238.73,238.79,238.82,238.86,239.12,239.21,239.28,239.28,239.32,239.38,239.37,239.53,239.65,239.71,239.82,240.33,240.34,240.36,240.44,240.47,240.56,240.75,240.76,240.77,240.86,240.93,240.99,241.04,241.11,241.34,241.38,241.39,241.59,241.62,241.87,242.04,242.07,242.14,242.25,242.33,242.53,242.55,242.62,242.62,242.8,242.94,242.99,243.07,243.07,243.24,243.24,243.37,243.5,243.52,243.61,243.72,243.91,244.0,244.05,244.07,244.16,244.21,244.23,244.27,244.33,244.52,244.6,244.81,244.86,244.95,245.37,245.53,245.58,245.62,245.82,245.85,246.03,246.16,246.21,246.25,246.3,246.32,246.38,246.54,246.59,246.66,246.7,246.84,246.85,247.05,247.14,247.26,247.38,247.63,247.65,247.9,247.97,248.0,248.04,248.09,248.37,248.52,248.74,248.75,248.96,249.12,249.34,249.34,249.35,249.62,250.0,250.22,250.29,250.41,250.69,250.78,250.81,250.93,251.01,251.07,251.25,251.44,251.58,251.8,251.81,251.86,251.9,251.92,251.94,251.99,252.26,252.33,252.38,252.63,252.63,252.68,252.73,252.84,252.85,252.87,252.9,252.95,252.96,253.1,253.13,253.34,253.72,253.74,253.8,253.81,253.82,253.86,253.99,254.01,254.03,254.08,254.1,254.17,254.22,254.23,254.36,254.45,254.53,254.76,254.79,254.98,255.18,255.22,255.22,255.25,255.26,255.36,255.41,255.44,255.45,255.54,255.71,256.05,256.18,256.25,256.36,256.38,256.61,256.67,256.78,256.85,256.96,256.98,257.17,257.35,257.37,257.42,257.44,257.45,257.78,257.93,258.12,258.22,258.23,258.26,258.33,258.39,258.4,258.69,258.72,258.77,258.83,258.84,258.88,258.94,259.09,259.12,259.13,259.13,259.2,259.31,259.74,259.78,260.1,260.1,260.19,260.62,260.79,260.89,261.02,261.08,261.28,261.34,261.77,261.81,261.94,262.0,262.01,262.17,262.18,262.22,262.43,262.49,262.53,262.63,262.76,262.79,262.9,262.91,262.93,263.16,263.16,263.22,263.24,263.29,263.41,263.52,263.56,263.56,263.76,263.82,263.87,263.87,263.94,263.95,264.11,264.2,264.27,264.35,264.41,264.46,264.62,264.67,264.79,265.29,265.31,265.33,265.43,265.45,265.49,265.52,265.62,265.64,265.67,265.74,265.75,265.83,265.86,265.87,266.14,266.26,266.27,266.56,266.58,266.81,266.82,266.93,267.04,267.19,267.35,267.53,267.56,267.79,267.97,268.0,268.2,268.42,268.42,268.8,268.81,269.01,269.04,269.08,269.11,269.39,269.41,269.43,269.45,269.46,269.81,269.93,269.97,270.14,270.21,270.4,270.46,270.49,270.53,270.6,270.84,270.84,270.89,270.97,271.41,271.41,271.46,271.46,271.54,271.6,271.74,271.88,271.91,272.13,272.21,272.21,272.22,272.41,272.52,272.65,272.69,272.74,272.91,273.04,273.05,273.11,273.31,273.38,273.65,274.03,274.1,274.81,274.94,274.95,274.97,275.08,275.09,275.16,275.26,275.27,275.3,275.45,275.45,275.54,275.61,275.69,275.71,275.71,275.98,275.99,276.15,276.18,276.42,276.42,276.49,276.51,276.51,276.6,276.68,276.8,276.92,277.01,277.0,277.06,277.41,277.44,277.46,277.47,277.65,277.68,277.72,277.74,277.91,277.94,277.96,278.19,278.37,278.43,278.48,278.52,278.55,278.63,278.68,278.9,278.93,278.94,279.18,279.27,279.76,280.03,280.04,280.11,280.23,280.53,280.78,281.17,281.78,282.42,282.57,282.59,282.67,282.75,283.14,283.23,283.27,283.64,283.68,283.95,284.27,284.82,284.93,285.94,285.97,286.2,286.19,286.22,286.57,287.1,288.26,288.59,288.6,289.13,289.92,290.27,290.29,290.34,291.11,291.25,291.61,291.7,291.98,292.28,292.81,292.84,292.98,293.05,294.47,294.68,294.95,294.99,295.63,296.22,296.26,296.44,296.62,297.11,297.28,297.37,298.67,298.76,298.88,299.2,300.5,300.64,300.81,301.3,301.32,302.13,302.4,303.28,304.05,304.12,304.77,304.83,305.9,306.61,306.88,307.51,307.92,308.74,308.88,309.58,309.6,310.25,310.59,311.19,311.3,311.61,311.63,311.86,312.13,312.48,312.6,312.92,313.66,313.83,315.08,315.18,315.89,316.07,316.09,316.56,317.09,317.84,318.18,318.4,318.61,319.17,319.52,319.6,319.72,319.91,319.99,320.88,321.28,321.78,321.87,322.01,322.3,322.43,322.94,323.89,324.45,324.46,324.66,324.74,325.04,325.39,326.37,326.38,326.68,327.22,327.44,327.55,328.55,329.14,329.16,329.36,329.65,329.78,330.4,330.86,331.55,331.65,332.05,332.7,333.03,333.63,333.69,333.72,334.56,335.34,335.42,335.55,335.89,336.43,336.58,336.88,337.02,337.86,338.39,339.5,339.68,340.03,340.35,340.74,341.41,341.45,341.59,341.91,342.0,342.11,342.37,342.71,343.26,343.9,344.49,344.64,345.58,345.88,346.2,346.35,347.36,347.45,350.01,350.11,350.34,350.45,350.77,351.4,351.8,352.63,353.34,353.8,354.22,354.89,355.12,355.58,355.75,356.14,356.79,356.83,356.98,356.99,357.07,357.1,357.54,357.54,357.62,358.1,358.13,358.28,358.37,359.01,359.13,359.51,359.58,359.94,362.3,368.34,372.63,383.47,384.0,392.07,401.2,402.27,404.99],"rep":[150.0,1,277.0,1,277.0,4,395.0,4,395.0,5,450.0,5]},"DRAIN":{"ok":[153.45,0.245,153.61,0.284,156.91,0.226,158.99,0.247,160.52,0.278,161.24,0.276,162.0,0.281,162.32,0.365,163.58,0.256,164.98,0.327,166.36,0.277,167.03,0.261,168.9,0.227,168.91,0.419,169.11,0.414,171.53,0.29,171.59,0.418,171.84,0.367,172.29,0.246,172.54,0.282,172.57,0.443,172.8,0.413,172.84,0.569,174.9,0.235,174.94,0.386,175.55,0.284,176.18,0.249,176.98,0.261,177.82,0.313,178.96,0.257,180.38,0.331,180.51,0.391,181.05,0.33,181.06,0.465,181.13,0.593,181.12,0.804,181.23,0.879,181.32,0.984,181.39,1.114,181.5,1.188,181.72,1.164,181.9,1.127,181.94,1.284,182.08,1.332,182.12,1.49,182.26,1.548,182.29,1.703,182.37,1.811,182.44,1.947,182.5,2.078,182.69,2.028,182.85,2.079,182.94,2.183,183.05,2.263,183.07,2.434,183.06,2.644,183.34,2.559,183.34,2.749,183.17,3.121,183.56,3.071,183.53,3.28,183.61,3.21,183.68,3.342,183.69,3.52,183.68,3.738,183.72,3.889,183.85,3.949,184.0,4.001,184.22,3.97,184.25,4.136,184.41,4.117,184.38,4.341,184.68,4.234,184.63,4.479,184.77,4.541,184.86,4.646,184.95,4.753,185.15,4.747,185.26,4.83,185.32,4.973,185.39,4.904,185.5,4.977,185.54,4.951,185.76,4.871,185.76,4.933,185.82,4.998,185.94,4.946,185.94,5.071,186.02,5.023,186.08,5.131,186.15,5.086,186.29,5.122,186.38,5.053,186.42,5.19,186.48,5.148,186.53,5.267,186.6,5.223,186.65,5.338,186.69,5.333,186.84,5.29,186.93,5.293,187.43,4.897,187.24,5.173,187.47,4.951,187.29,5.183,187.04,5.435,187.49,5.034,187.58,5.028,187.57,5.081,187.86,4.86,187.67,5.131,187.66,5.145,188.06,4.745,188.24,4.678,188.27,4.653,188.6,4.402,188.62,4.479,188.57,4.593,188.32,4.856,188.84,4.353,188.72,4.519,188.82,4.483,189.01,4.385,188.96,4.515,188.89,4.598,189.14,4.358,189.06,4.485,189.15,4.438,189.58,4.101,189.66,4.077,189.57,4.226,189.22,4.581,189.62,4.198,189.75,4.077,189.82,4.121,190.02,4.007,189.92,4.2,190.09,4.05,189.87,4.29,189.89,4.273,190.23,3.986,190.33,4.002,190.54,3.874,190.26,4.155,190.5,3.997,190.46,4.03,190.47,4.052,190.6,4.016,190.75,3.922,190.96,3.76,191.03,3.774,190.97,3.849,190.95,3.933,190.09,4.834,191.0,3.957,191.14,3.858,191.39,3.721,191.33,3.846,191.52,3.671,191.33,3.864,191.39,3.859,191.6,3.724,191.99,3.395,191.69,3.813,192.07,3.445,192.12,3.414,192.05,3.491,192.01,3.552,192.23,3.488,192.29,3.426,192.37,3.481,192.22,3.652,192.51,3.381,192.63,3.296,192.58,3.351,193.05,3.053,193.07,3.054,192.84,3.31,192.93,3.266,192.96,3.288,193.29,3.012,193.36,2.967,193.5,2.944,193.63,2.869,193.67,2.853,193.56,3.008,193.6,2.986,193.79,2.908,193.94,2.786,193.78,2.951,194.05,2.832,194.35,2.541,194.32,2.608,194.09,2.869,194.46,2.582,194.55,2.526,194.64,2.483,194.49,2.728,194.81,2.416,194.71,2.588,194.8,2.518,194.83,2.491,195.11,2.377,195.3,2.241,195.03,2.549,195.29,2.305,195.47,2.149,195.16,2.515,195.58,2.151,196.02,1.795,196.07,1.781,195.71,2.183,196.11,1.822,196.03,1.957,196.16,1.84,196.65,1.491,196.19,1.953,196.71,1.488,196.4,1.819,196.71,1.613,196.67,1.684,196.97,1.43,196.87,1.57,197.12,1.412,197.0,1.584,197.16,1.434,197.08,1.603,197.51,1.21,197.33,1.39,197.64,1.147,197.6,1.303,197.87,1.037,197.9,1.091,197.88,1.146,197.76,1.269,197.99,1.113,198.1,1.026,197.94,1.248,198.22,1.033,199.36,0.294,199.45,0.296,199.73,0.247,199.73,0.382,199.93,0.29,199.98,0.258,199.8,0.452,199.87,0.396,200.06,0.321,200.15,0.282,200.16,0.276,200.26,0.359,200.33,0.343,200.45,0.324,200.82,0.252,200.96,0.253,201.0,0.385,201.01,0.451,201.24,0.344,201.43,0.299,201.44,0.293,201.48,0.372,201.59,0.293,201.73,0.205,201.69,0.314,201.71,0.328,201.76,0.405,201.99,0.291,202.02,0.318,202.28,0.237,202.39,0.265,201.51,1.324,202.7,0.35,202.86,0.28,202.84,0.343,203.02,0.291,203.46,0.254,203.56,0.333,203.75,0.282,203.78,0.325,203.9,0.334,203.9,0.353,204.33,0.294,204.29,0.367,204.36,0.331,204.72,0.298,204.8,0.32,204.93,0.202,204.87,0.311,205.07,0.295,205.01,0.356,205.22,0.33,205.32,0.281,205.33,0.317,205.65,0.298,205.9,0.301,205.94,0.372,206.09,0.242,206.4,0.363,206.62,0.26,206.69,0.238,206.62,0.405,206.58,0.508,206.81,0.289,206.73,0.447,206.9,0.284,206.92,0.394,207.06,0.334,207.22,0.25,207.38,0.283,207.42,0.291,207.67,0.245,207.86,0.282,207.92,0.263,207.81,0.394,207.88,0.378,207.97,0.359,208.15,0.24,208.22,0.293,208.52,0.353,208.63,0.333,208.77,0.286,209.06,0.243,209.05,0.28,209.21,0.36,209.41,0.278,209.45,0.241,209.36,0.343,209.3,0.454,209.42,0.438,209.5,0.387,209.58,0.308,209.68,0.317,209.67,0.337,209.95,0.343,210.01,0.287,210.0,0.34,210.22,0.291,210.2,0.329,210.08,0.482,210.21,0.39,210.36,0.267,210.34,0.361,210.38,0.379,210.47,0.402,210.49,0.405,210.7,0.233,210.85,0.278,210.93,0.311,211.0,0.402,211.09,0.393,211.46,0.296,211.41,0.379,211.5,0.363,211.56,0.389,211.6,0.375,211.91,0.221,211.82,0.31,211.86,0.321,212.15,0.287,212.07,0.386,212.08,0.392,212.24,0.286,212.36,0.29,212.61,0.315,212.68,0.299,212.71,0.291,212.74,0.371,212.82,0.302,212.74,0.423,212.83,0.369,212.81,0.472,212.93,0.385,212.9,0.431,213.09,0.303,213.53,0.289,213.7,0.369,213.79,0.296,213.92,0.385,213.92,0.393,214.02,0.321,214.09,0.365,214.24,0.286,214.43,0.284,214.74,0.303,214.78,0.29,214.86,0.278,214.81,0.347,214.97,0.324,215.24,0.24,215.22,0.282,215.17,0.352,215.22,0.378,215.38,0.284,215.31,0.379,215.54,0.284,215.63,0.314,215.76,0.287,215.77,0.297,215.85,0.321,215.96,0.28,216.03,0.373,216.22,0.274,216.55,0.277,216.53,0.36,216.55,0.357,216.64,0.284,216.65,0.357,216.61,0.419,217.16,0.298,217.24,0.333,217.47,0.256,217.58,0.214,217.72,0.272,217.85,0.356,217.85,0.361,218.04,0.289,218.1,0.252,218.28,0.316,218.34,0.295,218.29,0.396,218.3,0.399,218.32,0.455,218.49,0.302,218.5,0.32,218.58,0.376,218.83,0.202,218.77,0.372,218.77,0.404,218.97,0.217,218.99,0.249,218.92,0.347,219.13,0.316,219.26,0.302,219.25,0.345,219.33,0.264,219.4,0.356,219.41,0.353,219.4,0.357,219.55,0.265,219.51,0.393,219.67,0.34,219.62,0.433,219.92,0.275,220.08,0.255,220.25,0.254,220.61,0.279,220.83,0.32,220.9,0.314,221.04,0.276,221.16,0.329,221.25,0.401,221.32,0.353,221.23,0.439,221.43,0.348,221.59,0.292,222.05,0.242,222.03,0.338,222.21,0.243,222.3,0.228,222.29,0.309,222.37,0.307,222.58,0.285,222.59,0.355,222.78,0.32,222.91,0.255,222.92,0.29,222.96,0.336,222.97,0.415,223.27,0.339,223.51,0.308,223.63,0.27,223.65,0.311,223.95,0.251,223.88,0.335,223.99,0.29,223.95,0.348,224.1,0.305,224.13,0.356,224.22,0.336,224.27,0.317,224.45,0.274,224.86,0.259,225.01,0.3,225.1,0.358,225.39,0.285,225.64,0.297,225.61,0.376,225.79,0.253,225.89,0.238,225.74,0.392,225.74,0.425,225.91,0.347,226.05,0.29,226.04,0.296,226.41,0.307,226.44,0.343,226.63,0.263,226.64,0.354,226.78,0.295,226.78,0.367,227.0,0.353,226.96,0.416,227.07,0.334,227.37,0.29,226.34,1.431,227.45,0.41,227.46,0.419,227.8,0.238,227.79,0.284,228.17,0.274,228.27,0.324,228.34,0.351,228.03,0.667,228.48,0.331,228.54,0.361,228.73,0.333,228.83,0.279,228.99,0.327,228.08,1.324,229.15,0.302,229.62,0.291,229.76,0.369,229.95,0.362,230.35,0.244,230.32,0.35,230.36,0.393,230.46,0.33,230.54,0.277,230.53,0.293,230.79,0.299,230.95,0.333,230.99,0.397,231.17,0.25,231.29,0.282,231.43,0.297,231.35,0.417,231.43,0.35,231.43,0.437,231.43,0.471,231.53,0.396,231.61,0.338,231.56,0.472,231.7,0.417,231.82,0.323,231.62,0.57,231.65,0.561,231.82,0.445,231.91,0.406,232.03,0.301,232.1,0.299,232.3,0.296,232.48,0.245,232.45,0.286,232.68,0.28,232.74,0.357,232.86,0.255,232.79,0.387,232.84,0.366,233.04,0.288,233.13,0.265,233.21,0.292,233.27,0.306,233.39,0.276,233.43,0.288,233.34,0.379,233.36,0.394,233.53,0.338,233.53,0.36,233.64,0.279,233.65,0.292,233.84,0.252,234.09,0.285,234.26,0.255,234.35,0.281,234.5,0.318,234.55,0.321,234.6,0.328,234.91,0.28,234.85,0.353,234.92,0.391,234.98,0.378,235.14,0.314,235.22,0.295,235.32,0.378,235.37,0.343,235.4,0.395,235.61,0.304,235.73,0.285,235.77,0.391,235.85,0.41,236.07,0.241,236.04,0.288,236.0,0.466,236.04,0.431,236.17,0.347,236.15,0.366,236.23,0.292,236.23,0.487,236.21,0.545,236.18,0.598,236.53,0.375,236.72,0.207,236.77,0.246,236.79,0.369,236.81,0.368,236.96,0.251,236.81,0.406,236.9,0.332,237.01,0.457,237.03,0.464,237.38,0.257,237.39,0.286,237.58,0.308,237.95,0.248,237.86,0.389,237.91,0.359,238.15,0.304,238.21,0.281,238.27,0.254,238.31,0.282,238.53,0.336,238.57,0.341,238.62,0.3,238.73,0.305,238.82,0.333,238.79,0.406,238.86,0.41,239.12,0.283,239.21,0.295,239.38,0.241,239.28,0.384,239.28,0.395,239.37,0.335,239.32,0.392,239.53,0.297,239.65,0.305,239.82,0.213,239.71,0.356,240.36,0.248,240.33,0.351,240.44,0.255,240.34,0.414,240.47,0.32,240.56,0.285,240.75,0.278,240.76,0.321,240.93,0.264,240.77,0.421,240.86,0.335,240.99,0.293,241.11,0.318,241.34,0.349,241.38,0.409,241.39,0.419,241.59,0.259,241.62,0.336,241.87,0.278,242.04,0.307,241.04,1.342,242.07,0.315,242.25,0.245,242.14,0.366,242.33,0.266,242.54,0.193,242.55,0.353,242.62,0.289,242.62,0.396,242.79,0.295,242.94,0.294,242.99,0.294,243.07,0.293,243.07,0.407,243.24,0.285,243.24,0.348,243.38,0.322,243.6,0.224,243.5,0.337,243.52,0.323,243.72,0.284,243.91,0.295,244.07,0.269,244.0,0.335,244.05,0.366,244.24,0.291,244.27,0.255,244.21,0.381,244.34,0.321,244.16,0.497,244.52,0.32,244.6,0.276,244.81,0.381,244.86,0.362,244.95,0.408,245.37,0.313,245.53,0.287,245.58,0.372,245.62,0.42,245.83,0.276,245.85,0.279,246.03,0.289,246.16,0.444,246.32,0.299,246.25,0.373,246.3,0.319,246.21,0.428,246.54,0.283,246.38,0.499,246.66,0.292,246.59,0.372,246.7,0.31,246.85,0.253,246.84,0.286,247.05,0.276,247.13,0.28,247.26,0.391,247.38,0.369,247.63,0.287,247.65,0.286,247.9,0.396,247.97,0.34,248.04,0.275,248.0,0.378,248.09,0.305,248.52,0.29,248.75,0.281,248.74,0.319,248.96,0.279,249.12,0.252,249.34,0.256,249.35,0.279,249.35,0.288,249.62,0.272,250.0,0.273,250.21,0.276,250.29,0.285,250.41,0.321,250.69,0.237,250.78,0.285,250.8,0.272,250.93,0.196,251.01,0.286,251.07,0.318,251.25,0.25,251.44,0.255,251.58,0.285,251.81,0.222,251.8,0.299,251.86,0.292,251.9,0.329,251.92,0.377,251.95,0.396,251.99,0.43,252.26,0.299,252.38,0.249,252.33,0.311,252.63,0.269,252.63,0.286,252.68,0.265,252.72,0.38,252.85,0.277,252.87,0.286,252.9,0.388,252.84,0.487,252.94,0.403,252.96,0.535,253.1,0.426,253.13,0.414,253.34,0.409,253.82,0.179,253.74,0.276,253.72,0.367,253.79,0.401,253.81,0.399,253.86,0.364,253.99,0.402,254.01,0.397,254.03,0.415,254.08,0.511,254.1,0.502,254.17,0.456,254.23,0.559,254.22,0.57,254.36,0.455,254.45,0.53,254.53,0.46,254.79,0.243,254.76,0.419,254.98,0.252,255.18,0.296,255.22,0.269,255.25,0.278,255.22,0.449,255.26,0.431,255.36,0.358,255.41,0.463,255.44,0.444,255.45,0.465,255.54,0.519,255.71,0.367,256.05,0.267,256.18,0.275,256.25,0.249,256.36,0.267,256.38,0.278,256.61,0.273,256.67,0.307,256.78,0.284,256.84,0.323,256.98,0.256,256.96,0.314,257.17,0.294,257.35,0.245,257.37,0.281,257.42,0.336,257.44,0.344,257.45,0.398,257.78,0.314,257.93,0.274,258.11,0.273,258.22,0.266,258.23,0.275,258.26,0.315,258.33,0.363,258.39,0.307,258.4,0.372,258.69,0.308,258.71,0.286,258.77,0.289,258.88,0.314,258.83,0.429,258.84,0.415,258.94,0.457,259.13,0.325,259.09,0.375,259.12,0.465,259.13,0.521,259.2,0.479,259.31,0.467,259.74,0.274,259.78,0.296,260.1,0.235,260.1,0.307,260.2,0.366,260.62,0.287,260.79,0.284,260.89,0.303,261.02,0.377,261.08,0.35,261.28,0.297,261.34,0.289,261.76,0.245,261.81,0.346,261.94,0.249,262.01,0.254,262.0,0.293,262.18,0.249,262.17,0.304,262.22,0.279,262.43,0.289,262.53,0.267,262.49,0.346,262.63,0.356,262.93,0.193,262.78,0.379,262.9,0.275,262.76,0.423,262.91,0.421,263.16,0.292,263.16,0.322,263.22,0.302,263.24,0.29,263.29,0.357,263.41,0.345,263.56,0.268,263.52,0.358,263.56,0.377,263.76,0.316,263.82,0.281,263.87,0.324,263.87,0.326,263.95,0.345,263.94,0.415,264.11,0.282,264.19,0.311,264.27,0.316,264.35,0.32,264.41,0.304,264.46,0.255,264.67,0.226,264.62,0.28,264.79,0.293,265.31,0.248,265.29,0.291,265.33,0.287,265.43,0.286,265.45,0.307,265.49,0.368,265.52,0.372,265.64,0.316,265.62,0.396,265.74,0.282,265.67,0.423,265.75,0.396,265.83,0.399,265.86,0.422,265.88,0.491,266.14,0.239,266.27,0.27,266.26,0.335,266.56,0.235,266.58,0.299,266.82,0.208,266.81,0.408,266.93,0.342,267.04,0.296,267.19,0.243,267.36,0.324,267.53,0.323,267.56,0.287,267.79,0.309,267.97,0.429,268.0,0.394,268.2,0.326,268.42,0.279,268.42,0.297,268.81,0.289,268.81,0.297,269.01,0.265,269.04,0.322,269.08,0.309,269.11,0.281,269.39,0.266,269.41,0.287,269.45,0.332,269.43,0.372,269.46,0.412,269.81,0.309,269.93,0.274,269.97,0.243,270.13,0.269,270.21,0.302,270.4,0.255,270.46,0.338,270.49,0.333,270.53,0.346,270.59,0.295,270.85,0.247,270.89,0.297,270.84,0.364,270.97,0.285,271.41,0.216,271.46,0.3,271.42,0.375,271.45,0.35,271.54,0.275,271.6,0.359,271.74,0.309,271.91,0.293,271.88,0.325,272.13,0.311,272.21,0.28,272.21,0.355,272.22,0.369,272.42,0.281,272.52,0.293,272.65,0.316,272.74,0.281,272.69,0.391,272.91,0.273,273.05,0.279,273.03,0.336,273.11,0.304,273.31,0.289,273.38,0.318,273.65,0.316,274.03,0.253,274.1,0.321,274.81,0.323,274.97,0.271,274.94,0.348,274.95,0.366,275.09,0.245,275.08,0.349,275.16,0.391,275.27,0.282,275.26,0.322,275.3,0.33,275.45,0.302,275.45,0.307,275.54,0.355,275.61,0.285,275.71,0.265,275.71,0.345,275.69,0.414,275.98,0.257,275.99,0.348,276.15,0.343,276.18,0.336,276.42,0.203,276.42,0.288,276.49,0.283,276.51,0.291,276.51,0.311,276.6,0.306,276.68,0.318,276.8,0.308,276.92,0.285,277.01,0.297,277.0,0.368,277.06,0.339,277.44,0.245,277.41,0.285,277.46,0.301,277.47,0.334,277.65,0.283,277.72,0.255,277.74,0.313,277.68,0.404,277.91,0.308,277.94,0.308,277.96,0.299,278.19,0.304,278.37,0.25,278.48,0.25,278.43,0.375,278.55,0.281,278.52,0.353,278.63,0.297,278.68,0.366,278.9,0.304,278.94,0.301,278.93,0.348,279.18,0.29,279.27,0.261,279.76,0.252,279.71,0.378,280.03,0.264,280.03,0.304,280.11,0.342,280.23,0.39,280.37,0.266,280.39,0.28,280.53,0.247,280.78,0.249,281.17,0.256,281.54,0.258,281.78,0.253,281.76,0.324,282.2,0.286,282.15,0.338,282.32,0.283,282.49,0.327,282.57,0.271,282.42,0.47,282.49,0.414,282.55,0.456,282.54,0.494,282.59,0.576,282.67,0.519,282.75,0.456,282.75,0.481,282.92,0.475,282.85,0.546,282.89,0.523,283.02,0.411,283.08,0.509,283.19,0.428,283.14,0.534,283.14,0.545,283.24,0.545,283.27,0.544,283.45,0.464,283.46,0.46,283.3,0.66,283.64,0.371,283.68,0.437,283.7,0.491,283.96,0.283,283.95,0.32,283.98,0.332,284.14,0.304,284.12,0.386,284.14,0.372,284.2,0.312,284.27,0.372,284.51,0.214,284.41,0.386,284.41,0.392,284.59,0.263,284.62,0.301,284.76,0.294,284.82,0.322,284.82,0.361,284.93,0.278,285.02,0.271,285.15,0.241,285.19,0.232,285.17,0.253,285.31,0.3,285.58,0.248,285.88,0.249,285.87,0.335,285.97,0.29,285.94,0.34,286.0,0.331,286.2,0.276,286.19,0.313,286.22,0.357,286.37,0.263,286.57,0.29,286.71,0.272,286.66,0.351,286.69,0.368,286.98,0.284,287.13,0.24,287.1,0.293,287.24,0.282,287.24,0.314,287.37,0.257,287.4,0.277,287.82,0.251,287.9,0.298,288.04,0.294,288.32,0.209,288.28,0.25,288.26,0.311,288.27,0.326,288.45,0.292,288.59,0.3,288.6,0.375,288.68,0.34,288.77,0.253,288.79,0.315,289.02,0.362,289.05,0.357,289.11,0.296,289.13,0.363,289.34,0.666,289.75,0.265,289.71,0.307,289.92,0.212,289.84,0.335,289.99,0.32,290.14,0.249,290.06,0.342,290.19,0.299,290.29,0.284,290.26,0.337,290.34,0.283,290.38,0.364,290.48,0.293,290.55,0.276,290.56,0.269,290.8,0.288,290.86,0.292,291.09,0.304,291.11,0.294,291.19,0.303,291.21,0.289,291.24,0.361,291.25,0.349,291.49,0.295,291.56,0.26,291.61,0.299,291.66,0.356,291.78,0.292,291.7,0.373,291.82,0.29,291.98,0.244,291.98,0.327,292.2,0.263,292.28,0.252,292.32,0.28,292.33,0.297,292.44,0.318,292.57,0.251,292.68,0.246,292.72,0.277,292.84,0.291,292.81,0.367,292.88,0.319,292.98,0.317,293.05,0.287,293.2,0.301,293.71,0.301,293.89,0.245,293.85,0.338,293.92,0.35,293.97,0.328,293.99,0.341,294.09,0.303,294.23,0.274,294.47,0.264,294.41,0.324,294.44,0.307,294.64,0.334,294.68,0.332,294.88,0.25,294.89,0.313,294.94,0.338,294.95,0.379,294.95,0.377,294.99,0.407,294.87,0.616,295.47,0.257,295.45,0.277,295.63,0.263,295.65,0.422,295.79,0.34,295.89,0.293,295.82,0.36,295.94,0.348,296.04,0.293,296.23,0.3,296.29,0.299,296.22,0.371,296.26,0.399,296.44,0.287,296.52,0.361,296.63,0.296,296.66,0.333,296.62,0.383,296.92,0.209,296.94,0.28,297.11,0.288,297.15,0.31,297.21,0.251,297.07,0.409,297.28,0.306,297.36,0.324,297.41,0.292,297.45,0.317,297.53,0.277,297.9,0.261,297.95,0.284,298.16,0.261,298.67,0.334,298.76,0.296,298.78,0.281,298.92,0.269,298.88,0.323,298.92,0.349,299.05,0.284,299.2,0.285,299.34,0.264,299.32,0.297,299.38,0.29,299.5,0.298,299.7,0.231,299.58,0.385,299.83,0.288,299.98,0.251,299.99,0.305,300.01,0.342,300.1,0.291,300.5,0.234,300.57,0.327,300.64,0.338,300.81,0.219,300.66,0.387,300.81,0.405,300.93,0.29,299.85,1.413,301.09,0.29,301.3,0.31,301.32,0.294,301.46,0.309,301.48,0.312,301.5,0.319,301.55,0.354,301.61,0.377,301.98,0.288,302.13,0.307,302.34,0.437,302.4,0.388,302.55,0.288,302.84,0.298,302.97,0.339,303.06,0.287,302.98,0.37,303.17,0.261,303.28,0.307,303.96,0.3,304.05,0.308,304.1,0.34,304.12,0.372,304.36,0.311,304.56,0.256,304.51,0.34,304.68,0.288,304.61,0.36,304.77,0.304,304.71,0.384,304.83,0.332,304.83,0.374,304.96,0.28,304.97,0.323,305.28,0.285,305.31,0.298,305.3,0.304,305.55,0.249,305.69,0.281,305.85,0.274,305.9,0.292,306.01,0.326,306.0,0.363,306.21,0.219,306.15,0.329,306.42,0.285,306.38,0.348,306.42,0.348,306.49,0.313,306.61,0.293,306.7,0.284,306.88,0.293,306.96,0.274,307.04,0.301,307.13,0.305,307.24,0.421,307.37,0.322,307.51,0.286,307.56,0.279,307.58,0.376,307.59,0.379,307.7,0.293,307.78,0.274,307.87,0.318,307.92,0.366,308.02,0.298,308.05,0.279,308.28,0.301,308.37,0.254,308.37,0.306,308.5,0.285,308.56,0.238,308.75,0.313,308.88,0.338,309.18,0.291,309.33,0.267,309.45,0.283,309.47,0.33,309.58,0.282,309.6,0.291,309.62,0.305,309.75,0.279,310.1,0.244,310.23,0.248,310.25,0.256,310.44,0.27,310.42,0.366,310.59,0.288,310.78,0.251,310.91,0.266,311.0,0.324,311.19,0.239,311.1,0.366,311.2,0.324,311.3,0.33,311.44,0.249,311.41,0.315,311.41,0.351,311.61,0.289,311.58,0.326,311.63,0.296,311.67,0.386,311.74,0.358,311.86,0.259,311.85,0.341,311.8,0.475,311.89,0.398,311.9,0.412,312.06,0.356,312.13,0.37,312.38,0.253,312.48,0.282,312.54,0.348,312.6,0.35,312.8,0.221,312.79,0.311,312.84,0.367,312.92,0.333,313.08,0.256,313.42,0.258,313.46,0.342,313.49,0.371,313.59,0.295,313.66,0.283,313.78,0.323,313.83,0.297,313.88,0.288,314.07,0.273,314.18,0.286,314.24,0.299,314.42,0.257,314.54,0.283,314.6,0.291,314.72,0.287,314.97,0.298,315.06,0.253,315.08,0.253,315.05,0.336,315.19,0.304,315.21,0.31,315.18,0.338,315.27,0.33,315.44,0.306,315.73,0.313,315.89,0.235,315.93,0.316,315.91,0.399,316.01,0.295,316.07,0.352,316.09,0.358,316.21,0.395,316.21,0.396,316.3,0.453,316.56,0.406,316.79,0.364,316.95,0.319,317.09,0.355,317.63,0.379,317.9,0.293,317.89,0.406,317.84,0.454,318.03,0.297,318.18,0.297,318.4,0.329,318.49,0.383,318.53,0.382,318.61,0.473,318.67,0.418,318.69,0.474,318.92,0.363,319.02,0.297,319.17,0.351,319.31,0.363,319.32,0.395,319.34,0.403,319.46,0.363,319.6,0.329,319.55,0.39,319.44,0.519,319.52,0.473,319.64,0.485,319.72,0.408,319.61,0.59,319.82,0.405,319.91,0.441,319.99,0.391,320.16,0.314,320.57,0.32,320.65,0.29,320.84,0.309,320.88,0.278,321.17,0.344,321.2,0.395,321.28,0.314,321.45,0.399,321.48,0.405,321.54,0.353,321.53,0.396,321.88,0.258,321.79,0.386,321.89,0.285,321.87,0.33,322.02,0.329,322.01,0.35,322.07,0.304,322.1,0.334,322.3,0.239,322.43,0.348,322.53,0.3,322.5,0.381,322.56,0.382,322.68,0.311,322.86,0.354,322.98,0.356,322.96,0.488,322.94,0.508,323.48,0.321,323.71,0.298,323.73,0.313,323.66,0.381,323.69,0.387,323.72,0.48,323.81,0.393,323.89,0.334,324.11,0.299,324.09,0.319,324.15,0.286,324.32,0.335,324.45,0.355,324.48,0.352,324.35,0.517,324.45,0.443,324.58,0.466,324.66,0.378,324.68,0.391,324.69,0.451,324.74,0.456,324.75,0.463,324.8,0.593,324.76,0.635,325.04,0.352,325.2,0.337,325.39,0.304,325.8,0.242,325.78,0.294,325.86,0.406,325.9,0.371,326.35,0.367,326.37,0.369,326.38,0.431,326.48,0.403,326.46,0.447,326.68,0.259,326.88,0.34,327.01,0.386,327.19,0.287,327.22,0.308,327.25,0.34,327.45,0.257,327.44,0.289,327.55,0.347,327.71,0.332,327.64,0.452,327.64,0.451,327.73,0.379,327.98,0.349,327.99,0.339,328.17,0.254,328.15,0.341,328.29,0.334,328.35,0.352,328.55,0.358,328.64,0.274,328.82,0.324,328.76,0.383,328.84,0.363,329.14,0.281,329.04,0.423,329.04,0.455,329.16,0.337,329.37,0.254,329.48,0.287,329.46,0.32,329.46,0.343,329.5,0.335,329.65,0.341,329.77,0.254,329.78,0.336,330.15,0.249,330.17,0.258,330.1,0.342,330.26,0.336,330.4,0.221,330.27,0.405,330.89,0.29,330.86,0.327,330.92,0.279,330.98,0.303,331.08,0.312,331.33,0.289,331.55,0.251,331.65,0.252,331.74,0.274,331.95,0.25,331.98,0.315,332.05,0.299,332.49,0.249,332.73,0.239,332.7,0.273,332.87,0.223,332.87,0.271,333.03,0.291,333.22,0.283,333.39,0.265,333.36,0.329,333.69,0.241,333.69,0.294,333.63,0.357,333.73,0.322,333.72,0.399,334.28,0.287,334.56,0.266,334.73,0.314,334.99,0.258,335.13,0.298,335.33,0.201,335.2,0.406,335.34,0.281,335.25,0.409,335.42,0.306,335.5,0.319,335.4,0.438,335.55,0.342,335.58,0.341,335.77,0.275,335.89,0.24,335.89,0.321,335.9,0.358,336.17,0.241,336.43,0.287,336.6,0.276,336.57,0.323,336.67,0.254,336.65,0.274,336.72,0.392,336.76,0.351,336.91,0.22,336.69,0.469,336.88,0.425,336.83,0.488,337.02,0.311,337.08,0.293,337.4,0.276,337.52,0.308,337.86,0.357,338.2,0.275,338.23,0.33,338.26,0.327,338.4,0.307,338.54,0.292,338.82,0.239,338.91,0.271,339.22,0.208,339.41,0.286,339.5,0.285,339.68,0.241,339.78,0.243,339.78,0.282,340.03,0.329,340.02,0.363,340.19,0.241,340.35,0.28,340.34,0.313,340.51,0.295,340.58,0.247,340.74,0.276,341.19,0.274,341.41,0.283,341.45,0.249,341.52,0.279,341.72,0.213,341.63,0.324,341.59,0.407,341.81,0.319,341.91,0.288,342.0,0.361,342.1,0.32,342.11,0.37,342.24,0.34,342.36,0.289,342.49,0.287,342.67,0.253,342.63,0.376,342.71,0.364,343.12,0.289,343.16,0.267,343.17,0.325,343.26,0.309,343.31,0.295,343.45,0.274,343.63,0.367,343.62,0.382,343.72,0.296,343.77,0.258,343.95,0.282,343.9,0.356,343.91,0.368,343.98,0.317,344.16,0.272,344.26,0.302,344.27,0.34,344.42,0.289,344.49,0.285,344.66,0.273,344.69,0.285,344.64,0.356,344.67,0.357,344.8,0.316,344.88,0.337,345.51,0.265,345.58,0.302,345.62,0.284,345.67,0.25,345.88,0.272,346.0,0.278,345.95,0.328,346.08,0.289,346.12,0.272,346.2,0.224,346.35,0.277,346.39,0.316,346.78,0.249,346.79,0.318,346.8,0.31,346.97,0.33,346.97,0.33,347.01,0.434,347.18,0.334,347.15,0.364,346.98,0.722,347.36,0.415,347.45,0.346,347.56,0.326,347.65,0.309,347.85,0.308,348.31,0.234,348.24,0.363,348.12,0.485,348.31,0.363,348.48,0.334,348.62,0.392,348.78,0.346,348.62,0.505,348.88,0.254,348.9,0.303,349.15,0.455,349.23,0.374,349.17,0.442,349.65,0.334,349.72,0.287,349.91,0.276,350.01,0.363,350.11,0.329,350.34,0.315,350.3,0.374,350.44,0.249,350.41,0.369,350.44,0.407,350.45,0.426,350.77,0.409,351.04,0.25,351.16,0.39,351.22,0.327,351.33,0.321,351.46,0.316,351.4,0.401,351.53,0.307,351.67,0.298,351.8,0.292,352.18,0.354,352.27,0.273,352.26,0.311,352.53,0.358,352.63,0.36,352.96,0.377,353.07,0.289,353.11,0.39,353.1,0.402,353.28,0.331,353.34,0.302,353.41,0.327,353.35,0.436,353.37,0.423,353.5,0.367,353.51,0.414,353.52,0.494,353.64,0.375,353.57,0.453,353.73,0.382,353.72,0.5,353.62,0.649,353.79,0.495,353.8,0.508,354.11,0.331,354.19,0.391,354.22,0.371,354.29,0.338,354.61,0.269,354.62,0.365,354.65,0.42,354.89,0.401,354.95,0.341,355.12,0.297,355.08,0.403,355.12,0.364,355.23,0.353,355.2,0.497,355.32,0.408,355.41,0.365,355.38,0.429,355.55,0.352,355.58,0.368,355.75,0.332,356.0,0.348,356.05,0.348,356.14,0.285,356.54,0.264,356.56,0.265,356.79,0.314,356.8,0.317,356.83,0.36,356.94,0.284,356.99,0.321,356.98,0.395,357.1,0.313,357.01,0.465,357.07,0.428,357.09,0.512,357.19,0.424,357.42,0.343,357.59,0.212,357.54,0.281,357.54,0.365,357.62,0.374,357.71,0.33,357.58,0.478,357.73,0.389,357.75,0.438,357.79,0.438,357.86,0.42,358.1,0.272,358.1,0.301,357.9,0.522,358.21,0.302,358.13,0.421,358.28,0.332,358.35,0.342,358.37,0.336,358.41,0.354,358.64,0.252,358.65,0.285,358.64,0.373,358.71,0.363,358.77,0.332,358.85,0.275,359.01,0.306,359.13,0.245,359.05,0.325,359.19,0.295,359.47,0.315,359.58,0.25,359.51,0.33,359.55,0.325,359.7,0.307,359.94,0.283,362.3,0.275,362.82,0.247,364.1,0.232,366.38,0.244,366.82,0.278,367.03,0.262,368.34,0.293,368.45,0.323,369.67,0.328,370.42,0.278,372.63,0.268,372.76,0.262,377.92,0.354,379.32,0.278,379.47,0.256,379.73,0.294,381.01,0.289,381.22,0.31,381.7,0.349,382.55,0.299,383.19,0.242,383.44,0.257,383.47,0.253,383.98,0.305,384.0,0.294,384.84,0.293,385.99,0.297,386.09,0.268,388.73,0.295,389.61,0.278,392.07,0.304,393.51,0.286,398.38,0.253,398.78,0.217,400.34,0.312,401.2,0.292,401.57,0.323,401.89,0.278,402.27,0.254,402.63,0.262,403.05,0.244,403.35,0.273,403.84,0.314,404.59,0.318,404.99,0.296,407.88,0.214,408.94,0.286,412.06,0.332,412.9,0.293,413.01,0.382,413.06,0.519,413.3,0.427,413.39,0.533,413.81,0.309,413.9,0.412,414.26,0.265,414.68,0.241,414.84,0.288,415.1,0.234,416.68,0.249,419.14,0.29,420.68,0.246,421.17,0.24,421.29,0.316,421.37,0.424,425.49,0.285,425.74,0.274,426.37,0.256,426.66,0.257,427.07,0.26,427.77,0.251,428.68,0.25,429.09,0.3,429.6,0.611,433.36,0.258,433.56,0.269,434.27,0.265,434.85,0.281,434.93,0.393,436.46,0.27,438.17,0.253,438.51,0.282,439.97,0.264,444.27,0.26,444.58,0.245,445.18,0.247,445.52,0.298,445.72,0.295,445.74,0.459,446.29,0.227,447.11,0.31,448.17,0.34,448.84,0.289],"fail":[248.37],"rep":[150.0,1,185.3,1,185.3,5,249.3,5,249.3,3,256.3,3,256.3,4,362.3,4,362.3,3,410.3,3,410.3,1,450.0,1]}};
+const FACTS = {
+  HPA:   { fail: "936", good: "33.3%", react: "97 s", color: "#4C72B0",
+           label: "Kubernetes HPA: 936 of 1,932 requests failed, 33.3% of burst requests answered within 2 seconds, replica count first rose 97 seconds after the burst began." },
+  DRAIN: { fail: "1", good: "91.0%", react: "5 s", color: "#C44E52",
+           label: "DRAIN: 1 of 1,932 requests failed, 91.0% of burst requests answered within 2 seconds, replica count first rose 5 seconds after the burst began." }
+};
+
+/* Links: on GitHub Pages (USER.github.io/REPO) the repository address is derived from the page address. */
+(function setRepoLinks() {
+  const h = location.hostname, m = h.match(/^([^.]+)\.github\.io$/);
+  if (!m) return;
+  const repo = location.pathname.split("/").filter(Boolean)[0];
+  if (!repo) return;
+  const base = `https://github.com/${m[1]}/${repo}`;
+  document.querySelectorAll("a[data-repo]").forEach(a => a.href = base);
+  document.querySelectorAll("a[data-repo-path]").forEach(a => a.href = `${base}/${a.dataset.repoPath}`);
+  document.querySelectorAll("[data-repo-text]").forEach(s => s.textContent = base);
+})();
+
+/* Replay chart */
+const canvas = document.getElementById("chart");
+const ctx = canvas.getContext("2d");
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const X0 = 150, X1 = 450, Y0 = 0.2, Y1 = 60;
+let policy = "HPA", sweep = X1, raf = null;
+
+function size() {
+  const r = canvas.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+  canvas.width = Math.round(r.width * d); canvas.height = Math.round(r.height * d);
+  ctx.setTransform(d, 0, 0, d, 0, 0);
+  return r;
+}
+function draw() {
+  const r = size(), W = r.width, H = r.height;
+  const m = { l: 48, r: 40, t: 22, b: 36 };
+  const pw = W - m.l - m.r, ph = H - m.t - m.b;
+  const x = t => m.l + (t - X0) / (X1 - X0) * pw;
+  const ly0 = Math.log10(Y0), ly1 = Math.log10(Y1);
+  const y = v => m.t + ph - (Math.log10(Math.max(v, Y0)) - ly0) / (ly1 - ly0) * ph;
+  const yr = n => m.t + ph - n / 6 * ph;
+  const font = "Archivo, 'Arial Narrow', Arial, sans-serif";
+  ctx.clearRect(0, 0, W, H);
+
+  // burst band and grid
+  ctx.fillStyle = "#E3E8EF"; ctx.fillRect(x(180), m.t, x(360) - x(180), ph);
+  ctx.strokeStyle = "#D5DBE4"; ctx.lineWidth = 1;
+  ctx.fillStyle = "#4F5A6E"; ctx.font = `13px ${font}`;
+  ctx.textAlign = "right"; ctx.textBaseline = "middle";
+  [0.3, 1, 3, 10, 30].forEach(v => {
+    ctx.beginPath(); ctx.moveTo(m.l, y(v) + .5); ctx.lineTo(m.l + pw, y(v) + .5); ctx.stroke();
+    ctx.fillText(v < 1 ? v.toFixed(1) : String(v), m.l - 8, y(v));
+  });
+  ctx.textAlign = "left";
+  [1, 3, 5].forEach(n => ctx.fillText(String(n), m.l + pw + 8, yr(n)));
+  ctx.textAlign = "center"; ctx.textBaseline = "top";
+  for (let t = 150; t <= 450; t += 50) ctx.fillText(String(t), x(t), m.t + ph + 8);
+  ctx.save(); ctx.translate(13, m.t + ph / 2); ctx.rotate(-Math.PI / 2);
+  ctx.textBaseline = "middle"; ctx.fillText("latency (s), log scale", 0, 0); ctx.restore();
+  ctx.save(); ctx.translate(W - 8, m.t + ph / 2); ctx.rotate(Math.PI / 2);
+  ctx.textBaseline = "middle"; ctx.fillText("replicas", 0, 0); ctx.restore();
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.fillStyle = "#4F5A6E";
+  ctx.fillText("send time (s since the run started)", m.l, H - 2);
+  ctx.fillText("burst begins", x(180) + 6, m.t + 14);
+
+  // 2 s objective
+  ctx.setLineDash([5, 4]); ctx.strokeStyle = "#4F5A6E"; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(m.l, y(2)); ctx.lineTo(m.l + pw, y(2)); ctx.stroke(); ctx.setLineDash([]);
+
+  const run = RUNS[policy], col = FACTS[policy].color;
+  ctx.save(); ctx.beginPath(); ctx.rect(m.l, m.t - 4, pw, ph + 8); ctx.clip();
+  // succeeded requests
+  ctx.fillStyle = col; ctx.globalAlpha = .5;
+  const ok = run.ok;
+  for (let i = 0; i < ok.length; i += 2) {
+    if (ok[i] > sweep) continue;
+    ctx.beginPath(); ctx.arc(x(ok[i]), y(ok[i + 1]), 1.7, 0, 6.2832); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  // failed requests at 30 s
+  ctx.strokeStyle = "#172033"; ctx.lineWidth = 1.1;
+  const yf = y(30);
+  run.fail.forEach(t => {
+    if (t > sweep) return;
+    const cx = x(t); ctx.beginPath();
+    ctx.moveTo(cx - 3, yf - 3); ctx.lineTo(cx + 3, yf + 3); ctx.moveTo(cx + 3, yf - 3); ctx.lineTo(cx - 3, yf + 3); ctx.stroke();
+  });
+  // replica steps (data already contains the step corners)
+  const rp = run.rep; ctx.strokeStyle = "#172033"; ctx.lineWidth = 2.5; ctx.lineJoin = "round"; ctx.beginPath();
+  let started = false;
+  for (let i = 0; i < rp.length; i += 2) {
+    let t = rp[i], n = rp[i + 1];
+    if (t > sweep) {
+      if (i >= 2) { ctx.lineTo(x(sweep), yr(rp[i - 1])); }
+      break;
+    }
+    if (!started) { ctx.moveTo(x(t), yr(n)); started = true; } else ctx.lineTo(x(t), yr(n));
+  }
+  ctx.stroke();
+  // sweep cursor
+  if (sweep < X1) {
+    ctx.strokeStyle = col; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(x(sweep), m.t); ctx.lineTo(x(sweep), m.t + ph); ctx.stroke();
+  }
+  ctx.restore();
+}
+function play() {
+  cancelAnimationFrame(raf);
+  if (reduce) { sweep = X1; draw(); return; }
+  const start = performance.now(), dur = 1800;
+  const step = now => {
+    const k = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - k, 3);
+    sweep = X0 + e * (X1 - X0); draw();
+    if (k < 1) raf = requestAnimationFrame(step);
+  };
+  raf = requestAnimationFrame(step);
+}
+function choose(p) {
+  policy = p;
+  document.querySelectorAll(".toggle button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.policy === p)));
+  const f = FACTS[p];
+  document.getElementById("r-fail").textContent = f.fail;
+  document.getElementById("r-good").textContent = f.good;
+  document.getElementById("r-react").textContent = f.react;
+  document.getElementById("sw-dot").style.background = f.color;
+  canvas.setAttribute("aria-label", f.label);
+  play();
+}
+document.querySelectorAll(".toggle button").forEach(b => b.addEventListener("click", () => choose(b.dataset.policy)));
+window.addEventListener("resize", () => { sweep = X1; draw(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => choose("HPA")); else choose("HPA");
+
+/* Copy BibTeX */
+document.getElementById("copy").addEventListener("click", async e => {
+  const text = document.querySelector("#bibtex code").textContent;
+  try { await navigator.clipboard.writeText(text); e.target.textContent = "Copied"; }
+  catch { e.target.textContent = "Select and copy"; }
+  setTimeout(() => e.target.textContent = "Copy BibTeX", 2000);
+});
+</script>
+</body>
+</html>

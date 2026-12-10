@@ -1,0 +1,3 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,/predict,HTTPError('502 Server Error: Bad Gateway for url: /predict'),15,2026-10-12T10:04:38Z,2026-10-12T10:07:17Z
+POST,/predict,"ReadTimeout(ReadTimeoutError(""HTTPConnectionPool(host='135.235.227.230', port=80): Read timed out. (read timeout=30)""))",254,2026-10-12T10:04:50Z,2026-10-12T10:07:15Z

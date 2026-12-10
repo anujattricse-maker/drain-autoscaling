@@ -1,0 +1,1 @@
+variant=DRAIN pattern=steady seed=44 start_epoch=1792048241 end_epoch=1792048881

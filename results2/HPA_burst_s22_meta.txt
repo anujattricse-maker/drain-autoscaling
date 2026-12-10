@@ -1,0 +1,1 @@
+variant=HPA pattern=burst seed=22 start_epoch=1792044933 end_epoch=1792045574

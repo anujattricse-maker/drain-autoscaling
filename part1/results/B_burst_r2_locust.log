@@ -1,0 +1,221 @@
+locust : [2026-10-12 15:57:06,675] DESKTOP-ST85JKO/INFO/locust.main: Starting Locust 2.46.7
+At C:\Users\PC\cloud-project\run.ps1:89 char:1
++ locust -f locustfile_paper.py --host $target --headless --users 1 --s ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([2026-10-12 15:...g Locust 2.46.7:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[2026-10-12 15:57:06,676] DESKTOP-ST85JKO/INFO/locust.main: Run time limit set to 640 seconds
+[2026-10-12 15:57:06,677] DESKTOP-ST85JKO/INFO/locust.runners: Ramping to 1 users at a rate of 1.00 per second
+[2026-10-12 15:57:06,678] DESKTOP-ST85JKO/INFO/locust.runners: All users spawned: {"OpenLoopUser": 1} (1 total users)
+C:\Users\PC\cloud-project\venv\Lib\site-packages\gevent\hub.py:161: UserWarning: libuv only supports millisecond timer resolution; all times less will be set to 1 ms
+  with loop.timer(seconds, ref=ref) as t:
+[2026-10-12 16:00:30,056] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:30,056] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:32,450] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:32,451] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:38,061] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:40,420] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:40,421] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:42,123] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:42,123] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:42,159] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:42,221] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:42,250] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:42,353] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:42,435] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:42,436] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:42,735] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:42,735] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:42,785] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:42,786] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:44,927] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:44,927] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:44,927] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:44,927] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:46,567] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:46,677] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:46,832] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:46,833] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:46,834] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:46,835] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:46,836] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:46,836] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:47,076] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:47,140] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:47,141] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:49,193] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:49,193] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:49,193] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:49,623] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:49,625] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:51,368] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:51,368] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:51,370] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:51,436] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:51,467] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:51,469] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:51,500] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:53,388] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:53,388] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:53,388] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:53,504] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:53,504] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:53,505] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:53,505] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:53,505] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:53,505] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:53,506] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:53,526] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:53,592] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:53,725] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:53,843] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:54,307] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:54,308] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:54,334] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:55,069] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:55,166] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:55,167] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:55,182] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:57,488] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:58,302] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:58,302] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:58,302] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:58,811] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:00:58,812] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:00,803] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:01,681] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:01,682] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:02,101] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:02,102] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:02,102] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:03,368] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:07,621] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:07,880] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:07,881] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:07,882] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:08,154] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:08,435] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:14,206] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:14,915] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:15,653] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:15,653] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:15,653] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:15,654] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:17,150] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:18,580] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:18,590] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:18,590] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:18,984] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:18,985] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:19,121] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:19,187] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:19,221] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:19,412] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:19,413] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:19,441] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:22,875] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:22,875] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:22,876] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:22,917] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:22,977] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:22,978] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:24,949] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:25,352] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:25,774] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:25,800] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:25,869] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:25,871] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:26,055] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:30,776] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:33,831] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:34,071] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:34,073] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:36,842] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:36,903] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:36,920] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:37,006] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:01:37,006] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:04,757] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:04,758] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:04,759] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:05,372] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:05,373] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:14,007] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:14,013] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:14,516] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:19,512] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:19,513] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:19,841] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:19,912] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:20,117] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:20,162] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:20,979] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:21,180] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:21,181] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:21,671] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:21,765] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:22,079] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:22,581] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:25,852] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:26,073] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:26,073] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:27,233] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:27,291] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:27,291] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:33,535] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:33,745] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:35,534] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:35,587] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:37,651] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:38,790] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:38,791] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:38,791] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:41,764] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:41,865] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:43,899] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:43,900] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:43,901] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:45,434] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:45,716] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:46,389] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:55,796] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:56,470] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:56,573] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:56,575] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:56,576] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:56,790] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:56,791] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:56,791] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:57,183] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:02:57,297] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:03:04,048] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:03:04,151] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:03:04,157] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:03:04,174] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:03:07,117] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:03:07,352] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:03:07,424] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:03:07,425] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: 135.235.227.230. Connection pool size: 10
+[2026-10-12 16:07:46,409] DESKTOP-ST85JKO/INFO/locust.main: --run-time limit reached, shutting down
+[2026-10-12 16:07:46,459] DESKTOP-ST85JKO/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /predict                                                                        2043   189(9.25%) |   4394     205   30342   1100 |    3.42        0.32
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      2043   189(9.25%) |   4394     205   30342   1100 |    3.42        0.32
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /predict                                                                             1100   1700   2400   3100  26000  30000  30000  30000  30000  30000  30000   2043
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                           1100   1700   2400   3100  26000  30000  30000  30000  30000  30000  30000   2043
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+16                 POST /predict: HTTPError('502 Server Error: Bad Gateway for url: /predict')                         
+173                POST /predict: ReadTimeout(ReadTimeoutError("HTTPConnectionPool(host='135.235.227.230', port=80): Read timed out. (read timeout=30)"))
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+

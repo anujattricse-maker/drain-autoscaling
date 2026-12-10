@@ -1,0 +1,1 @@
+variant=HPA pattern=steady seed=44 start_epoch=1792047580 end_epoch=1792048220

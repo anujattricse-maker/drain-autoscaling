@@ -1,0 +1,4 @@
+Variant,Baseline mean (ms),Baseline requests,Burst mean (ms),Burst requests
+HPA (A),247,642,1387,1238
+KEDA (B),260,643,1354,1244
+Container Apps (C),750,506,1434,1211

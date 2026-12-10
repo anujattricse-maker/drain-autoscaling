@@ -1,0 +1,1 @@
+variant=A pattern=burst rep=2 start_epoch=1791802181 end_epoch=1791802822

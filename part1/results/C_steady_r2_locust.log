@@ -1,0 +1,54 @@
+locust : [2026-10-12 18:01:35,853] DESKTOP-ST85JKO/INFO/locust.main: Starting Locust 2.46.7
+At C:\Users\PC\cloud-project\run.ps1:89 char:1
++ locust -f locustfile_paper.py --host $target --headless --users 1 --s ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([2026-10-12 18:...g Locust 2.46.7:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[2026-10-12 18:01:35,854] DESKTOP-ST85JKO/INFO/locust.main: Run time limit set to 640 seconds
+[2026-10-12 18:01:35,856] DESKTOP-ST85JKO/INFO/locust.runners: Ramping to 1 users at a rate of 1.00 per second
+[2026-10-12 18:01:35,856] DESKTOP-ST85JKO/INFO/locust.runners: All users spawned: {"OpenLoopUser": 1} (1 total users)
+[2026-10-12 18:01:52,953] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 18:01:52,954] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 18:01:53,976] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 18:01:55,128] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 18:01:55,128] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 18:01:56,027] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 18:01:57,069] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 18:02:02,096] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 18:02:05,035] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+C:\Users\PC\cloud-project\venv\Lib\site-packages\gevent\hub.py:161: UserWarning: libuv only supports millisecond timer resolution; all times less will be set to 1 ms
+  with loop.timer(seconds, ref=ref) as t:
+[2026-10-12 18:05:43,585] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 18:05:43,675] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 18:05:48,256] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 18:05:49,708] DESKTOP-ST85JKO/WARNING/urllib3.connectionpool: Connection pool is full, discarding connection: clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io. Connection pool size: 10
+[2026-10-12 18:12:15,567] DESKTOP-ST85JKO/INFO/locust.main: --run-time limit reached, shutting down
+[2026-10-12 18:12:15,619] DESKTOP-ST85JKO/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /predict                                                                        2166    16(0.74%) |    901       0   21212    780 |    3.61        0.03
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      2166    16(0.74%) |    901       0   21212    780 |    3.61        0.03
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /predict                                                                              780    790    800    820    870   1100   1800   4100  19000  21000  21000   2166
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            780    790    800    820    870   1100   1800   4100  19000  21000  21000   2166
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+1                  POST /predict: ConnectTimeoutError(<HTTPSConnection(host='clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io', port=443) at 0x1ac75a5df90>, 'Connection to 
+clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io timed out. (connect timeout=30)')
+12                 POST /predict: gaierror(11001, 'getaddrinfo failed')                                                
+1                  POST /predict: ConnectTimeoutError(<HTTPSConnection(host='clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io', port=443) at 0x1ac75b04f50>, 'Connection to 
+clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io timed out. (connect timeout=30)')
+1                  POST /predict: ConnectTimeoutError(<HTTPSConnection(host='clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io', port=443) at 0x1ac75b04190>, 'Connection to 
+clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io timed out. (connect timeout=30)')
+1                  POST /predict: ConnectTimeoutError(<HTTPSConnection(host='clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io', port=443) at 0x1ac75a5d090>, 'Connection to 
+clip-service-aca.calmsky-1bae03ac.centralindia.azurecontainerapps.io timed out. (connect timeout=30)')
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+

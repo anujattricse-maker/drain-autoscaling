@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: drain-dispatcher
+  namespace: drain-variant
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: drain-dispatcher}
+  template:
+    metadata:
+      labels: {app: drain-dispatcher}
+    spec:
+      serviceAccountName: drain
+      containers:
+        - name: drain
+          image: python:3.11-slim
+          command: ["sh", "-c", "pip install --no-cache-dir --quiet 'aiohttp>=3.9,<4' && exec python -u /app/drain.py"]
+          ports: [{containerPort: 8080}]
+          env:
+            - {name: NAMESPACE, value: drain-variant}
+            - {name: DEPLOYMENT, value: clip-service}
+            - {name: SERVICE, value: clip-service}
+            - {name: TARGET_PORT, value: "8000"}
+            - {name: N_MIN, value: "1"}
+            - {name: N_MAX, value: "5"}
+            - {name: RHO, value: "0.7"}
+            - {name: D_WAIT, value: "20"}
+            - {name: D_ADM, value: "25"}
+            - {name: CLIENT_TIMEOUT, value: "30"}
+            - {name: BETA, value: "6"}
+          resources:
+            requests: {cpu: 50m, memory: 128Mi}
+            limits: {cpu: 500m, memory: 256Mi}
+          readinessProbe:
+            httpGet: {path: /healthz, port: 8080}
+            periodSeconds: 2
+            failureThreshold: 3
+          volumeMounts: [{name: code, mountPath: /app}]
+      volumes:
+        - name: code
+          configMap: {name: drain-code}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: drain-lb
+  namespace: drain-variant
+spec:
+  type: LoadBalancer
+  selector: {app: drain-dispatcher}
+  ports: [{port: 80, targetPort: 8080}]

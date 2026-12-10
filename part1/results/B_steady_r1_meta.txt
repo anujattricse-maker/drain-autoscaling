@@ -1,0 +1,1 @@
+variant=B pattern=steady rep=1 start_epoch=1791806208 end_epoch=1791806849

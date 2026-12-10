@@ -1,0 +1,2 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,/predict,"OSError(10065, '[WinError 10065] A socket operation was attempted to an unreachable host.')",46,2026-10-15T06:30:31Z,2026-10-15T06:30:36Z

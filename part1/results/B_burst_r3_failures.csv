@@ -1,0 +1,4 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,/predict,"ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)",1,2026-10-12T11:37:22Z,2026-10-12T11:37:22Z
+POST,/predict,HTTPError('502 Server Error: Bad Gateway for url: /predict'),16,2026-10-12T11:36:06Z,2026-10-12T11:38:01Z
+POST,/predict,"ReadTimeout(ReadTimeoutError(""HTTPConnectionPool(host='135.235.227.230', port=80): Read timed out. (read timeout=30)""))",322,2026-10-12T11:36:07Z,2026-10-12T11:38:30Z

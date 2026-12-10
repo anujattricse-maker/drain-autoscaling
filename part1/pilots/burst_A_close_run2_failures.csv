@@ -1,0 +1,5 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,/predict,"ConnectTimeoutError(<HTTPConnection(host='4.187.247.18', port=80) at 0x2dd91a3d6a0>, 'Connection to 4.187.247.18 timed out. (connect timeout=None)')",1,2026-10-09T09:56:16Z,2026-10-09T09:56:16Z
+POST,/predict,"ConnectTimeoutError(<HTTPConnection(host='4.187.247.18', port=80) at 0x2dd918c8410>, 'Connection to 4.187.247.18 timed out. (connect timeout=None)')",1,2026-10-09T09:54:13Z,2026-10-09T09:54:13Z
+POST,/predict,"ConnectionRefusedError(10061, '[WinError 10061] No connection could be made because the target machine actively refused it.')",39,2026-10-09T09:54:11Z,2026-10-09T09:56:16Z
+POST,/predict,"ConnectTimeoutError(<HTTPConnection(host='4.187.247.18', port=80) at 0x2dd91af9260>, 'Connection to 4.187.247.18 timed out. (connect timeout=None)')",1,2026-10-09T09:56:15Z,2026-10-09T09:56:15Z
